@@ -1,0 +1,465 @@
+/* ==========================================================================
+   Home Page — Dual Promo Carousels, Store Events & Pre-Release Banner
+   ========================================================================== */
+
+.home-promo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  margin-bottom: 44px;
+}
+
+.promo-card {
+  position: relative;
+  min-height: 360px;
+  padding: 36px 38px;
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+  overflow: hidden;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.promo-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.promo-card--featured {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(160px, 0.85fr);
+  align-items: center;
+  gap: 24px;
+}
+
+.promo-card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.promo-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--green-soft);
+  color: var(--green-text);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.promo-pill--sale {
+  background: var(--sale-badge-bg);
+  color: #ffffff;
+}
+
+.promo-card h2 {
+  margin: 0;
+  font-size: clamp(24px, 2.4vw, 32px);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--text);
+}
+
+.promo-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.promo-price-line {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  margin-top: 4px;
+}
+
+.promo-price-line del {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.promo-price-line strong {
+  color: var(--sale-red);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.promo-price-line--regular strong {
+  color: var(--green-text);
+}
+
+.promo-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.promo-art {
+  display: grid;
+  place-items: center;
+}
+
+.promo-art img {
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.promo-art img.promo-art-photo--card {
+  max-width: 196px;
+  max-height: 268px;
+  border-radius: 12px;
+  mix-blend-mode: normal;
+  box-shadow: 0 12px 28px rgba(17, 24, 39, 0.24);
+}
+
+.promo-event-highlights {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.promo-mini-event {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--line-soft);
+}
+
+.promo-mini-event strong {
+  display: block;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.promo-mini-event span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.promo-date-badge {
+  flex-shrink: 0;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--green-soft);
+  color: var(--green-text);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Dynamic Rotating Home Promo Carousels
+   ========================================================================== */
+
+.promo-carousel {
+  padding-bottom: 24px;
+}
+
+.promo-card--featured.promo-carousel {
+  grid-template-rows: 1fr auto;
+}
+
+.promo-card--featured .promo-carousel-controls {
+  grid-column: 1 / -1;
+}
+
+.promo-slide-enter {
+  animation: promoSlideFade 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes promoSlideFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.promo-card--featured .promo-card-body h2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.promo-card--featured .promo-card-body p {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.promo-carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.promo-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.promo-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--line);
+  transition: width 0.22s ease, background-color 0.22s ease;
+}
+
+.promo-dot:hover {
+  background: var(--muted);
+}
+
+.promo-dot.is-active {
+  width: 24px;
+  background: var(--green-text);
+}
+
+.promo-arrow-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.promo-arrow-btn {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 18px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.promo-arrow-btn:hover {
+  border-color: var(--green-text);
+  background: var(--green-soft);
+  color: var(--green-text);
+}
+
+/* ==========================================================================
+   Home Secondary Sections (Events & Pre-Release Banner)
+   ========================================================================== */
+
+.home-block {
+  margin: 0 0 40px;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.section-title h2,
+.trade-list-heading h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.home-event-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.home-event-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  background: var(--surface);
+  border-radius: 18px;
+  box-shadow: var(--shadow-card);
+}
+
+.event-date {
+  flex: 0 0 auto;
+  display: inline-grid;
+  place-items: center;
+  min-width: 78px;
+  min-height: 48px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: var(--green-soft);
+  color: var(--green-text);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.home-event-card > div > span {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.home-event-card h3 {
+  margin: 4px 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* Pre-Release Banner */
+.release-banner {
+  padding: 22px 26px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: var(--surface);
+  border-radius: 20px;
+  box-shadow: var(--shadow-card);
+}
+
+.release-symbol {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 54px;
+  border-radius: 50%;
+  background: var(--green-soft);
+  color: var(--green-text);
+  font-size: 26px;
+}
+
+.release-banner > div:nth-child(2) {
+  flex: 1;
+}
+
+.release-banner h3 {
+  margin: 4px 0;
+  font-size: 18px;
+}
+
+.release-banner p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ==========================================================================
+   Responsive Overrides
+   ========================================================================== */
+
+@media (max-width: 860px) {
+  .home-promo-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 620px) {
+  .promo-card {
+    padding: 20px 18px;
+    border-radius: 20px;
+    min-height: 0;
+    gap: 16px;
+  }
+
+  .promo-card--featured {
+    grid-template-columns: 1fr;
+  }
+
+  .promo-card h2 {
+    font-size: 22px;
+  }
+
+  .promo-card p {
+    font-size: 14px;
+  }
+
+  .promo-art img {
+    max-width: 185px;
+  }
+
+  .promo-card-actions {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .promo-card-actions .primary-button,
+  .promo-card-actions .secondary-button {
+    flex: 1 1 auto;
+    min-height: 42px;
+    padding: 0 16px;
+    font-size: 14px;
+  }
+
+  .promo-mini-event {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .home-event-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .home-event-card {
+    padding: 14px;
+  }
+
+  .release-banner {
+    flex-wrap: wrap;
+    padding: 18px;
+    gap: 12px;
+  }
+
+  .release-banner .small-green-button {
+    width: 100%;
+  }
+
+  .section-title h2 {
+    font-size: 20px;
+  }
+}

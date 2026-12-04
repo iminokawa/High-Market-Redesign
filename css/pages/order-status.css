@@ -1,0 +1,437 @@
+/* ==========================================================================
+   Order Status Views — Processing Animation & Order Placed Confirmation
+   ========================================================================== */
+
+.processing-shell {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+
+.processing-logo-stage {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  margin-bottom: 28px;
+  display: grid;
+  place-items: center;
+}
+
+.processing-logo-mark {
+  position: relative;
+  z-index: 2;
+  width: 92px;
+  height: 92px;
+  display: grid;
+  place-items: center;
+}
+
+.processing-logo-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform-origin: center;
+  will-change: transform;
+  animation: hmProcLogoSpin 1.75s cubic-bezier(0.55, 0.08, 0.35, 0.96) infinite;
+}
+
+.processing-logo-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 174px;
+  height: 174px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    circle,
+    rgba(159, 237, 114, 0.5) 0%,
+    rgba(34, 197, 94, 0.22) 44%,
+    rgba(21, 128, 61, 0) 72%
+  );
+  pointer-events: none;
+  z-index: 0;
+  animation: hmProcGlowPulse 1.75s ease-in-out infinite;
+}
+
+.processing-swirl-svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 196px;
+  height: 196px;
+  transform: translate(-50%, -50%);
+  overflow: visible;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.processing-orbit-ring,
+.processing-swirl-arms,
+.processing-sparkles {
+  transform-box: view-box;
+  transform-origin: 120px 120px;
+}
+
+.processing-orbit-ring {
+  animation: hmProcOrbitReverse 7.5s linear infinite;
+}
+
+.processing-swirl-arms {
+  animation: hmProcOrbitForward 3.2s linear infinite;
+}
+
+.processing-sparkles {
+  animation: hmProcOrbitForward 4.6s linear infinite;
+}
+
+.proc-swirl-line {
+  stroke-dasharray: 44 120;
+  stroke-dashoffset: 46;
+  animation: hmProcSwirlStream 1.55s cubic-bezier(0.25, 0.8, 0.35, 1) infinite;
+}
+
+.proc-swirl-line--1 { animation-delay: 0s; }
+.proc-swirl-line--2 { animation-delay: 0.38s; }
+.proc-swirl-line--3 { animation-delay: 0.76s; }
+.proc-swirl-line--4 { animation-delay: 1.14s; }
+
+.proc-swirl-line--inner1 {
+  stroke-dasharray: 34 120;
+  animation-delay: 0.2s;
+}
+
+.proc-swirl-line--inner2 {
+  stroke-dasharray: 34 120;
+  animation-delay: 0.96s;
+}
+
+/* Completion Crescendo */
+.processing-shell.is-complete .processing-logo-mark img {
+  animation: hmProcLogoFinish 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.processing-shell.is-complete .processing-logo-glow {
+  transform: translate(-50%, -50%) scale(1.25);
+  opacity: 0.95;
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+.processing-copy {
+  margin-bottom: 22px;
+}
+
+.processing-copy h1 {
+  margin: 0;
+  font-size: clamp(25px, 2.8vw, 33px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+  color: var(--text);
+  transition: color 0.22s ease;
+}
+
+.processing-shell.is-complete .processing-copy h1 {
+  color: var(--green-text);
+}
+
+.processing-meta {
+  margin: 6px 0 0;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* Progress Bar & Live Steps */
+.processing-progress-track {
+  width: min(420px, 100%);
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--line-soft);
+  overflow: hidden;
+  margin-bottom: 22px;
+}
+
+.processing-progress-fill {
+  position: relative;
+  height: 100%;
+  width: 0%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, #15803d 0%, #22c55e 58%, #9fed72 100%);
+  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+}
+
+.processing-progress-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 100%
+  );
+  animation: hmProcSheen 1.2s ease-in-out infinite;
+}
+
+.processing-steps {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 14px 18px;
+  width: min(420px, 100%);
+  border-radius: 18px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--line-soft);
+  display: grid;
+  gap: 11px;
+  text-align: left;
+}
+
+.processing-step {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  transition: color 0.22s ease, transform 0.22s ease;
+}
+
+.processing-step-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--line-strong);
+  background: var(--surface);
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  position: relative;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.processing-step.is-active {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.processing-step.is-active .processing-step-dot {
+  border-color: var(--green-text);
+  background: var(--green-soft);
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.16);
+}
+
+.processing-step.is-active .processing-step-dot::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green-text);
+  animation: hmProcDotPulse 0.9s ease-in-out infinite;
+}
+
+.processing-step.is-done {
+  color: var(--green-text);
+  font-weight: 600;
+}
+
+.processing-step.is-done .processing-step-dot {
+  border-color: var(--green);
+  background: var(--green);
+  transform: scale(1.04);
+}
+
+.processing-step.is-done .processing-step-dot::after {
+  content: "";
+  width: 9px;
+  height: 5px;
+  border-left: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+  transform: rotate(-45deg) translate(1px, -1px);
+  animation: none;
+}
+
+.processing-note {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* Processing Keyframes */
+@keyframes hmProcLogoSpin {
+  0% { transform: rotate(0deg) scale(0.96); }
+  50% { transform: rotate(195deg) scale(1.06); }
+  100% { transform: rotate(360deg) scale(0.96); }
+}
+
+@keyframes hmProcLogoFinish {
+  0% { transform: scale(0.94); }
+  60% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+@keyframes hmProcGlowPulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: translate(-50%, -50%) scale(0.86);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(1.12);
+  }
+}
+
+@keyframes hmProcOrbitForward {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes hmProcOrbitReverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes hmProcSwirlStream {
+  0% { stroke-dashoffset: 46; opacity: 0; }
+  20% { opacity: 1; }
+  65% { stroke-dashoffset: -42; opacity: 0.92; }
+  100% { stroke-dashoffset: -104; opacity: 0; }
+}
+
+@keyframes hmProcSheen {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+@keyframes hmProcDotPulse {
+  0%, 100% { transform: scale(0.8); opacity: 0.6; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .processing-logo-mark img,
+  .processing-logo-glow,
+  .processing-orbit-ring,
+  .processing-swirl-arms,
+  .processing-sparkles,
+  .proc-swirl-line,
+  .processing-progress-fill::after,
+  .processing-step.is-active .processing-step-dot::after {
+    animation: none;
+  }
+
+  .proc-swirl-line {
+    stroke-dashoffset: 0;
+    opacity: 0.35;
+  }
+}
+
+/* ==========================================================================
+   Order Placed Confirmation Card
+   ========================================================================== */
+
+.order-success-card {
+  width: min(580px, 100%);
+  min-height: 540px;
+  margin: 36px auto;
+  padding: 44px 48px 46px;
+  text-align: center;
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-modal);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.success-check-icon {
+  width: 108px;
+  height: 108px;
+  margin-bottom: 12px;
+  color: var(--green-text);
+  animation: hmSuccessPop 0.55s cubic-bezier(0.22, 1.28, 0.36, 1) both;
+}
+
+@keyframes hmSuccessPop {
+  0% { opacity: 0; transform: scale(0.6); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.order-success-card h1 {
+  margin: 0;
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.order-success-card .order-reference {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.order-success-card .primary-button {
+  min-width: 280px;
+  min-height: 54px;
+  font-size: 22px;
+}
+
+/* ==========================================================================
+   Responsive Overrides
+   ========================================================================== */
+
+@media (max-width: 620px) {
+  .order-success-card {
+    width: 100%;
+    max-width: 100%;
+    min-height: 460px;
+    padding: 32px 22px 34px;
+    border-radius: 20px;
+    margin: 16px auto;
+  }
+
+  .order-success-card .primary-button {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    font-size: 19px;
+  }
+
+  .processing-logo-stage {
+    width: 76px;
+    height: 76px;
+    margin-bottom: 22px;
+  }
+
+  .processing-logo-mark {
+    width: 72px;
+    height: 72px;
+  }
+
+  .processing-logo-glow {
+    width: 132px;
+    height: 132px;
+  }
+
+  .processing-swirl-svg {
+    width: 152px;
+    height: 152px;
+  }
+
+  .processing-steps {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .processing-step {
+    font-size: 13px;
+  }
+
+  .success-check-icon {
+    width: 82px;
+    height: 82px;
+  }
+}

@@ -1,0 +1,338 @@
+/* ==========================================================================
+   Shared UI Primitives — Buttons, Back Links, Steppers, Frames & Empty States
+   ========================================================================== */
+
+/* Empty State Card */
+.empty-state {
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 16px;
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+/* Primary Green Pill Buttons */
+.primary-button,
+.small-green-button,
+.buy-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 28px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-pill);
+  background: var(--green-btn);
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
+}
+
+.small-green-button {
+  min-height: 40px;
+  padding: 0 20px;
+  font-size: 14px;
+}
+
+.primary-button:hover,
+.small-green-button:hover,
+.buy-button:hover {
+  background: var(--green-hover-bright);
+  color: var(--green-hover-ink);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(21, 128, 61, 0.22);
+}
+
+.primary-button:active,
+.small-green-button:active,
+.buy-button:active {
+  transform: translateY(1px);
+}
+
+.primary-button:disabled,
+.primary-button.disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Yellow Add to Cart Pill Button (Product Overview) */
+.add-cart-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--cart-yellow);
+  color: var(--cart-yellow-ink);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, color 0.16s ease, transform 0.14s ease;
+}
+
+.add-cart-pill > span:first-child {
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
+
+.add-cart-pill .cart-icon-wrap {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.add-cart-pill .cart-icon-dark,
+.add-cart-pill .cart-icon-yellow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: opacity 0.15s ease;
+}
+
+.add-cart-pill .cart-icon-yellow {
+  opacity: 0;
+}
+
+.add-cart-pill:hover {
+  background: var(--cart-dark);
+  color: var(--cart-yellow);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(27, 31, 35, 0.22);
+}
+
+.add-cart-pill:hover .cart-icon-dark {
+  opacity: 0;
+}
+
+.add-cart-pill:hover .cart-icon-yellow {
+  opacity: 1;
+}
+
+/* Secondary Outlined Pill Button */
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 22px;
+  border: 2px solid var(--text);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, transform 0.14s ease;
+}
+
+.secondary-button:hover {
+  background: var(--green-selected);
+  border-color: var(--green-text);
+  color: var(--green-text);
+  box-shadow: 0 4px 12px rgba(21, 128, 61, 0.16);
+  transform: translateY(-1px);
+}
+
+.secondary-button:active {
+  transform: translateY(0);
+}
+
+.small-pill-btn {
+  min-height: 36px;
+  padding: 0 16px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+#accountSignOutBtn:hover {
+  background: var(--danger-soft-hover);
+  border-color: var(--danger-red);
+  color: var(--danger-red);
+  box-shadow: 0 4px 12px rgba(194, 20, 23, 0.16);
+}
+
+/* Text & Remove Utility Buttons */
+.text-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 2px;
+  border: 0;
+  background: transparent;
+  color: var(--green-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.text-button:hover {
+  text-decoration: underline;
+}
+
+.remove-button {
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 300;
+  padding: 4px 6px;
+  transition: color 0.15s ease;
+}
+
+.remove-button:hover {
+  color: var(--danger-red);
+  text-decoration: underline;
+}
+
+/* Back Navigation Link */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 500;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.back-link img {
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
+}
+
+.back-link:hover {
+  color: var(--green-text);
+  transform: translateX(-2px);
+}
+
+/* Quantity Pill Stepper */
+.qty-stepper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 96px;
+  height: 32px;
+  padding: 0 5px;
+  border-radius: var(--radius-pill);
+  background: var(--stepper-bg);
+  color: var(--text);
+}
+
+.qty-stepper button {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+
+.qty-stepper button:hover {
+  transform: scale(1.1);
+}
+
+.qty-stepper button img {
+  width: 21px;
+  height: 21px;
+  display: block;
+}
+
+.qty-stepper .qty-value {
+  min-width: 18px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.qty-stepper--compact {
+  height: 32px;
+  padding: 0 6px;
+  gap: 8px;
+}
+
+.qty-stepper--compact button {
+  width: 24px;
+  height: 24px;
+}
+
+.qty-stepper--compact button img {
+  width: 18px;
+  height: 18px;
+}
+
+.qty-stepper--compact .qty-value {
+  font-size: 14px;
+  min-width: 18px;
+}
+
+/* Figma Outer Gray Frame + Inner White Card */
+.figma-frame {
+  background: var(--panel-frame);
+  border-radius: var(--radius-frame);
+  padding: 18px;
+  box-shadow: var(--shadow-card);
+}
+
+.figma-inner-card {
+  background: var(--surface);
+  border-radius: var(--radius-inner);
+  padding: 36px 42px;
+}
+
+/* ==========================================================================
+   Responsive Overrides
+   ========================================================================== */
+
+@media (max-width: 620px) {
+  .back-link {
+    font-size: 15px;
+    margin-bottom: 12px;
+  }
+
+  .add-cart-pill .cart-icon-wrap {
+    width: 19px;
+    height: 19px;
+  }
+
+  .figma-frame {
+    padding: 10px;
+    border-radius: 20px;
+  }
+
+  .figma-inner-card {
+    padding: 18px 16px;
+  }
+}

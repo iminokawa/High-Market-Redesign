@@ -1,0 +1,409 @@
+/* ==========================================================================
+   Storefront Command Bar — Global Search, My Cart Pill & Category Nav Pills
+   ========================================================================== */
+
+.store-command-bar {
+  width: min(1240px, calc(100% - 48px));
+  margin: 18px auto 4px;
+}
+
+.command-search-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Global Search Input Pill */
+.global-search-form {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  background: var(--surface);
+  border: 2px solid var(--text);
+  border-radius: 33px;
+  padding: 0 8px 0 20px;
+  transition: box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.global-search-form:focus-within {
+  border-color: var(--green-text);
+  box-shadow: 0 0 0 3px var(--green-focus-ring);
+}
+
+.global-search-form input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 400;
+}
+
+.global-search-form input::placeholder {
+  color: var(--placeholder);
+}
+
+.global-search-form button {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.global-search-form button img {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+/* My Cart Green Pill Button + Count Bubble */
+.cart-button {
+  position: relative;
+  flex: 0 0 auto;
+  height: 46px;
+  min-width: 136px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 33px;
+  background: var(--green-btn);
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.16s ease, color 0.16s ease, transform 0.14s ease;
+}
+
+.cart-button:hover {
+  background: var(--green-hover-bright);
+  color: var(--green-hover-ink);
+}
+
+.cart-button.bump .cart-count-bubble {
+  animation: cartBubblePop 0.3s ease;
+}
+
+@keyframes cartBubblePop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.22); }
+  100% { transform: scale(1); }
+}
+
+.cart-count-bubble {
+  position: absolute;
+  top: -7px;
+  right: -6px;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--bubble-border);
+  background: var(--cart-yellow);
+  color: var(--cart-yellow-ink);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+  letter-spacing: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 8px rgba(17, 24, 39, 0.22);
+}
+
+.cart-count-bubble.is-empty {
+  background: var(--cart-dark);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   Category Navigation Pills & Singles Dropdown
+   ========================================================================== */
+
+.primary-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  padding-left: 6px;
+}
+
+.nav-separator {
+  width: 1px;
+  height: 18px;
+  background: var(--line-strong);
+  margin: 0 6px;
+  flex-shrink: 0;
+}
+
+.nav-button {
+  height: 34px;
+  padding: 0 12px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1;
+  text-align: center;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.nav-button:hover {
+  color: var(--green-text);
+  background: rgba(21, 128, 61, 0.06);
+}
+
+.nav-button.active {
+  border-color: var(--green-text);
+  color: var(--text);
+  font-weight: 500;
+  background: var(--surface);
+}
+
+.nav-button--favorites {
+  position: relative;
+}
+
+.nav-count-bubble {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--bubble-border);
+  background: var(--cart-yellow);
+  color: var(--cart-yellow-ink);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(17, 24, 39, 0.2);
+}
+
+.nav-count-bubble--preorder {
+  background: var(--green-btn);
+  color: #ffffff;
+}
+
+.nav-button .nav-chevron {
+  width: 18px;
+  height: 18px;
+  display: block;
+  margin-right: -4px;
+  transition: transform 0.18s ease;
+}
+
+.nav-button[aria-expanded="true"] .nav-chevron {
+  transform: rotate(180deg);
+}
+
+/* Singles Dropdown */
+.nav-dropdown {
+  position: relative;
+}
+
+.nav-dropdown.open > .nav-button {
+  color: var(--green-text);
+  background: rgba(21, 128, 61, 0.06);
+}
+
+.dropdown-menu {
+  position: absolute;
+  z-index: 35;
+  left: 0;
+  top: calc(100% + 6px);
+  min-width: 215px;
+  padding: 8px;
+  display: grid;
+  gap: 2px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--line-soft);
+  border-radius: 16px;
+  box-shadow: var(--shadow-popover);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-6px) scale(0.97);
+  transform-origin: top left;
+  transition:
+    opacity 0.18s ease,
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.18s ease;
+}
+
+/* Invisible hover bridge between Singles pill and dropdown */
+.dropdown-menu::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -10px;
+  height: 12px;
+}
+
+.dropdown-menu.align-right {
+  left: auto;
+  right: 0;
+  transform-origin: top right;
+}
+
+.dropdown-menu.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+.dropdown-menu button {
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-secondary);
+  text-align: left;
+  font-size: 14px;
+  font-weight: 500;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dropdown-menu button:hover {
+  background: var(--green-soft-hover);
+  color: var(--green-text);
+  transform: translateX(4px);
+}
+
+/* ==========================================================================
+   Responsive Overrides
+   ========================================================================== */
+
+@media (max-width: 860px) {
+  .store-command-bar {
+    width: calc(100% - 32px);
+  }
+}
+
+@media (max-width: 620px) {
+  .store-command-bar {
+    width: calc(100% - 24px);
+    margin: 12px auto 2px;
+  }
+
+  .command-search-row {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .global-search-form {
+    height: 42px;
+    padding: 0 4px 0 14px;
+  }
+
+  .global-search-form input {
+    font-size: 14px;
+  }
+
+  .global-search-form button {
+    width: 34px;
+    height: 34px;
+  }
+
+  .global-search-form button img {
+    width: 20px;
+    height: 20px;
+  }
+
+  .cart-button {
+    height: 42px;
+    min-width: auto;
+    padding: 0 15px;
+    font-size: 14px;
+  }
+
+  .cart-count-bubble {
+    top: -6px;
+    right: -5px;
+    min-width: 21px;
+    height: 21px;
+    font-size: 11px;
+  }
+
+  .primary-nav {
+    margin-top: 10px;
+    padding: 4px 0 2px;
+    overflow: visible;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 6px 5px;
+  }
+
+  .nav-button {
+    height: 30px;
+    padding: 0 11px;
+    font-size: 12.5px;
+    background: var(--surface);
+    border: 1.5px solid var(--line-soft);
+  }
+
+  .nav-button.active {
+    border: 2px solid var(--green-text);
+    background: var(--surface-tint);
+    color: var(--green-text);
+    font-weight: 600;
+  }
+
+  .nav-separator {
+    display: none;
+  }
+
+  .nav-dropdown .dropdown-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    min-width: 192px;
+    max-width: calc(100vw - 24px);
+    z-index: 35;
+  }
+}
+
+@media (max-width: 400px) {
+  .cart-button {
+    padding: 0 12px;
+    font-size: 13px;
+  }
+}

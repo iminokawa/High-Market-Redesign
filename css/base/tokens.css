@@ -1,0 +1,174 @@
+/* ==========================================================================
+   Design Tokens — Light & Dark Semantic Variables + Responsive Sizing
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  font-family: "Inter", Arial, system-ui, -apple-system, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  /* Surfaces & Borders */
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-subtle: #f8fafc;
+  --surface-muted: #f1f5f9;
+  --surface-elevated: #ffffff;
+  --surface-tint: #f4fbf6;
+  --panel-frame: #f2f2f2;
+  --line: #d9d9d9;
+  --line-soft: #e5e7eb;
+  --line-strong: #cbd5e1;
+
+  /* Typography Colors */
+  --text: #111827;
+  --text-secondary: #1f2937;
+  --text-strong: #000000;
+  --muted: #64748b;
+  --placeholder: #374151;
+
+  /* Brand Emerald & Lime */
+  --green: #15803d;
+  --green-btn: #15803d;
+  --green-text: #15803d;
+  --green-hover: #8ce977;
+  --green-hover-bright: #9fed72;
+  --green-hover-ink: #15803d;
+  --green-soft: #ecfdf3;
+  --green-soft-hover: #edf7e8;
+  --green-selected: #dcfce7;
+  --green-border-soft: #bbf7d0;
+  --green-focus-ring: rgba(21, 128, 61, 0.14);
+
+  /* Add to Cart Yellow / Charcoal */
+  --cart-yellow: #f4be38;
+  --cart-dark: #1b1f23;
+  --cart-yellow-ink: #111827;
+
+  /* Status & Feedback */
+  --sale-red: #dc2626;
+  --sale-badge-bg: #dc2626;
+  --danger-red: #c21417;
+  --danger-soft: #fef2f2;
+  --danger-soft-hover: #fee2e2;
+  --info-soft: #eff6ff;
+  --info-text: #1d4ed8;
+  --warning-soft: #fef9c3;
+  --warning-text: #854d0e;
+
+  /* Interactive Controls */
+  --chip-bg: #e5e7eb;
+  --chip-active: #8a8d91;
+  --stepper-bg: #d9d9d9;
+  --bubble-border: #ffffff;
+  --input-bg: #ffffff;
+  --input-border: #d9d9d9;
+
+  /* Header & Footer Brand Gradients */
+  --brand-gradient: linear-gradient(97deg, #9fed72 18%, #e7ea93 90%);
+  --brand-gradient-reverse: linear-gradient(277deg, #9fed72 18%, #e7ea93 90%);
+
+  /* Elevation & Radii */
+  --header-height: 92px;
+  --shadow-card: 0 5px 25px rgba(0, 0, 0, 0.14);
+  --shadow-card-hover: 0 10px 32px rgba(0, 0, 0, 0.2);
+  --shadow-modal: 0 5px 50px rgba(0, 0, 0, 0.16);
+  --shadow-popover: 0 12px 32px rgba(0, 0, 0, 0.18);
+  --radius-card: 25px;
+  --radius-frame: 30px;
+  --radius-inner: 14px;
+  --radius-pill: 999px;
+
+  color: var(--text);
+  background: var(--bg);
+}
+
+/* ==========================================================================
+   Dark Mode Semantic Token Overrides
+   ========================================================================== */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surfaces & Borders */
+  --bg: #0b1116;
+  --surface: #131c24;
+  --surface-subtle: #0f1720;
+  --surface-muted: #1c2834;
+  --surface-elevated: #17222c;
+  --surface-tint: #142720;
+  --panel-frame: #18232e;
+  --line: #2e3e4f;
+  --line-soft: #22303e;
+  --line-strong: #3f5368;
+
+  /* Typography Colors */
+  --text: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-strong: #f1f5f9;
+  --muted: #94a3b8;
+  --placeholder: #94a3b8;
+
+  /* Brand Emerald & Lime */
+  --green: #16a34a;
+  --green-btn: #15803d;
+  --green-text: #4ade80;
+  --green-hover: #8ce977;
+  --green-hover-bright: #9fed72;
+  --green-hover-ink: #0b2414;
+  --green-soft: rgba(22, 163, 74, 0.2);
+  --green-soft-hover: rgba(74, 222, 128, 0.12);
+  --green-selected: rgba(22, 163, 74, 0.22);
+  --green-border-soft: rgba(74, 222, 128, 0.35);
+  --green-focus-ring: rgba(74, 222, 128, 0.18);
+
+  /* Add to Cart Yellow / Charcoal */
+  --cart-yellow: #f4be38;
+  --cart-dark: #090d11;
+  --cart-yellow-ink: #111827;
+
+  /* Status & Feedback */
+  --sale-red: #f87171;
+  --sale-badge-bg: #dc2626;
+  --danger-red: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.14);
+  --danger-soft-hover: rgba(248, 113, 113, 0.15);
+  --info-soft: rgba(59, 130, 246, 0.2);
+  --info-text: #93c5fd;
+  --warning-soft: rgba(244, 190, 56, 0.18);
+  --warning-text: #fcd34d;
+
+  /* Interactive Controls */
+  --chip-bg: #1c2834;
+  --chip-active: #3b4d61;
+  --stepper-bg: #233140;
+  --bubble-border: var(--bg);
+  --input-bg: #0f1720;
+  --input-border: var(--line);
+
+  /* Sleek Obsidian-Emerald Header & Footer Gradients */
+  --brand-gradient: linear-gradient(97deg, #0d1822 0%, #102a22 52%, #133527 100%);
+  --brand-gradient-reverse: linear-gradient(277deg, #0d1822 0%, #102a22 52%, #133527 100%);
+
+  /* Elevation */
+  --shadow-card: 0 8px 28px rgba(0, 0, 0, 0.44);
+  --shadow-card-hover: 0 14px 36px rgba(0, 0, 0, 0.62);
+  --shadow-modal: 0 12px 50px rgba(0, 0, 0, 0.64);
+  --shadow-popover: 0 14px 36px rgba(0, 0, 0, 0.62);
+}
+
+/* ==========================================================================
+   Responsive Sizing Tokens
+   ========================================================================== */
+
+@media (max-width: 860px) {
+  :root {
+    --header-height: 82px;
+  }
+}
+
+@media (max-width: 620px) {
+  :root {
+    --header-height: 68px;
+  }
+}

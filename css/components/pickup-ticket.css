@@ -1,0 +1,157 @@
+/* ==========================================================================
+   Digital Store Pickup Ticket & Pre-Order Reservation Pass
+   Used on Order Placed confirmation and Purchase History drawers
+   ========================================================================== */
+
+.pickup-ticket-wrap {
+  width: 100%;
+  max-width: 520px;
+  margin: 12px auto 8px;
+  text-align: left;
+}
+
+.pickup-ticket {
+  border-radius: 20px;
+  border: 1.5px solid var(--green-text);
+  background: var(--surface);
+  box-shadow: 0 12px 32px rgba(17, 24, 39, 0.12);
+  overflow: hidden;
+}
+
+.pickup-ticket-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  background: var(--brand-gradient);
+  color: var(--text);
+}
+
+.pickup-ticket-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.pickup-ticket-brand img {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.pickup-ticket-branch-pill {
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--green-btn);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.pickup-ticket-hero {
+  padding: 20px 22px 16px;
+  text-align: center;
+  display: grid;
+  gap: 4px;
+}
+
+.pickup-ticket-kicker {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.pickup-ticket-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: clamp(24px, 3vw, 30px);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--green-text);
+}
+
+.pickup-ticket-order-ref {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.pickup-ticket-divider {
+  position: relative;
+  height: 1px;
+  margin: 0 18px;
+  border-top: 2px dashed var(--line);
+}
+
+.pickup-ticket-details {
+  padding: 16px 22px;
+  display: grid;
+  gap: 10px;
+}
+
+.pickup-ticket-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 13.5px;
+}
+
+.pickup-ticket-row span {
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.pickup-ticket-row strong {
+  color: var(--text);
+  font-weight: 600;
+  text-align: right;
+}
+
+.pickup-ticket-barcode {
+  padding: 6px 22px 16px;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+
+.pickup-barcode-svg {
+  width: min(260px, 100%);
+  height: 42px;
+  color: var(--text);
+}
+
+.pickup-barcode-caption {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.18em;
+  color: var(--muted);
+}
+
+.pickup-ticket-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 20px 18px;
+  border-top: 1px solid var(--line-soft);
+  background: var(--surface-subtle);
+}
+
+/* ==========================================================================
+   Responsive Overrides
+   ========================================================================== */
+
+@media (max-width: 620px) {
+  .pickup-ticket-row {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .pickup-ticket-row strong {
+    text-align: left;
+  }
+}

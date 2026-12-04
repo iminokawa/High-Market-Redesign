@@ -1,0 +1,303 @@
+/* ==========================================================================
+   Dark Mode Theme Exceptions (:root[data-theme="dark"])
+   Core color tokens live in css/base/tokens.css — this file only handles
+   dark-specific SVG filters, photo showcase mats, card borders, and accents.
+   ========================================================================== */
+
+/* Smooth theme transition on core shells */
+body,
+.site-header,
+#siteFooter,
+.auth-shell,
+.product-card,
+.promo-card,
+.figma-frame,
+.figma-inner-card {
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+}
+
+/* ==========================================================================
+   Header, Footer & Monochrome Icon Filters
+   ========================================================================== */
+
+:root[data-theme="dark"] .site-header {
+  border-bottom: 0;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+}
+
+:root[data-theme="dark"] .site-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(97deg, #22c55e 0%, #9fed72 52%, #f4be38 100%);
+  opacity: 0.78;
+  pointer-events: none;
+}
+
+:root[data-theme="dark"] .site-header.is-scrolled {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.62);
+}
+
+:root[data-theme="dark"] #siteFooter {
+  position: relative;
+  border-top: 0;
+}
+
+:root[data-theme="dark"] #siteFooter::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(277deg, #22c55e 0%, #9fed72 52%, #f4be38 100%);
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+/* Invert dark SVG logos & monochrome UI icons for dark surfaces */
+:root[data-theme="dark"] .wordmark img,
+:root[data-theme="dark"] .brand-mark img,
+:root[data-theme="dark"] .footer-logo,
+:root[data-theme="dark"] .footer-wordmark,
+:root[data-theme="dark"] .auth-logo-btn img,
+:root[data-theme="dark"] .processing-logo-mark img,
+:root[data-theme="dark"] .account-trigger img,
+:root[data-theme="dark"] .pickup-ticket-brand img {
+  filter: brightness(0) invert(1);
+}
+
+:root[data-theme="dark"] .global-search-form button img,
+:root[data-theme="dark"] .nav-button .nav-chevron,
+:root[data-theme="dark"] .sort-chevron,
+:root[data-theme="dark"] .back-link img,
+:root[data-theme="dark"] .field-edit-btn img,
+:root[data-theme="dark"] .qty-stepper button img,
+:root[data-theme="dark"] .fav-icon-outline,
+:root[data-theme="dark"] .cart-page-empty .empty-state-icon[src*="remove-shopping-cart"] {
+  filter: brightness(0) invert(0.88);
+}
+
+:root[data-theme="dark"] .profile-illustration img,
+:root[data-theme="dark"] .profile-illustration--bank svg {
+  filter: brightness(1.38) saturate(1.1);
+}
+
+/* ==========================================================================
+   Navigation, Popovers, Inputs & Buttons
+   ========================================================================== */
+
+:root[data-theme="dark"] .auth-link-btn:hover,
+:root[data-theme="dark"] .account-trigger:hover,
+:root[data-theme="dark"] .account-trigger[aria-expanded="true"],
+:root[data-theme="dark"] #headerAccountControl.open .account-trigger {
+  background: rgba(159, 237, 114, 0.14);
+  border-color: rgba(159, 237, 114, 0.35);
+  color: var(--green-hover-bright);
+}
+
+:root[data-theme="dark"] .account-popover,
+:root[data-theme="dark"] .dropdown-menu,
+:root[data-theme="dark"] .sort-menu {
+  border-color: var(--line);
+}
+
+:root[data-theme="dark"] .account-popover::before {
+  border-top-color: var(--line);
+  border-left-color: var(--line);
+}
+
+:root[data-theme="dark"] .global-search-form {
+  border-color: var(--line);
+}
+
+:root[data-theme="dark"] .auth-field input {
+  background: var(--input-bg);
+  border-color: var(--line);
+}
+
+:root[data-theme="dark"] .cart-count-bubble.is-empty,
+:root[data-theme="dark"] .floating-cart-bubble.is-empty {
+  background: #334155;
+  color: #f8fafc;
+}
+
+:root[data-theme="dark"] .nav-button:hover,
+:root[data-theme="dark"] .nav-dropdown.open > .nav-button {
+  color: var(--green-hover-bright);
+  background: rgba(74, 222, 128, 0.1);
+}
+
+:root[data-theme="dark"] .nav-button.active {
+  background: rgba(22, 163, 74, 0.14);
+  color: #ffffff;
+}
+
+:root[data-theme="dark"] .mini-nav button:hover {
+  background: #273647;
+  color: #ffffff;
+}
+
+:root[data-theme="dark"] .mini-nav button.selected {
+  background: var(--green);
+  color: #ffffff;
+}
+
+:root[data-theme="dark"] .mini-nav button.selected:hover {
+  background: #15803d;
+}
+
+:root[data-theme="dark"] .secondary-button {
+  border-color: var(--line);
+}
+
+:root[data-theme="dark"] .secondary-button:hover {
+  color: var(--green-hover-bright);
+}
+
+:root[data-theme="dark"] .add-cart-pill:hover,
+:root[data-theme="dark"] .buy-again-btn:hover,
+:root[data-theme="dark"] .trade-form input[type="file"]::file-selector-button:hover,
+:root[data-theme="dark"] .trade-form input[type="file"]::-webkit-file-upload-button:hover {
+  box-shadow: 0 0 0 1px rgba(244, 190, 56, 0.45);
+}
+
+:root[data-theme="dark"] .floating-cart-btn {
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+}
+
+/* ==========================================================================
+   Elevated Dark Card Borders & Product Photo Showcase Mats
+   ========================================================================== */
+
+:root[data-theme="dark"] .promo-card,
+:root[data-theme="dark"] .product-card,
+:root[data-theme="dark"] .home-event-card,
+:root[data-theme="dark"] .event-row,
+:root[data-theme="dark"] .calendar-card,
+:root[data-theme="dark"] .cart-page-empty,
+:root[data-theme="dark"] .empty-state,
+:root[data-theme="dark"] .auth-shell,
+:root[data-theme="dark"] .order-success-card,
+:root[data-theme="dark"] .trade-entry,
+:root[data-theme="dark"] .trade-submit-row,
+:root[data-theme="dark"] .list-empty,
+:root[data-theme="dark"] .singles-subtoolbar {
+  border: 1px solid var(--line-soft);
+}
+
+/* Keep non-card product photos on a crisp light showcase mat */
+:root[data-theme="dark"] .promo-art {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 0;
+  overflow: hidden;
+}
+
+:root[data-theme="dark"] .promo-art:has(img.promo-art-photo--card) {
+  background: transparent;
+}
+
+:root[data-theme="dark"] .promo-art img {
+  mix-blend-mode: normal;
+}
+
+:root[data-theme="dark"] .product-image,
+:root[data-theme="dark"] .overview-image-panel,
+:root[data-theme="dark"] .history-item-thumb {
+  background: var(--surface-subtle);
+}
+
+:root[data-theme="dark"] .history-item-thumb {
+  border: 1px solid var(--line-soft);
+}
+
+:root[data-theme="dark"] .product-image:has(img.product-photo:not(.product-photo--card)),
+:root[data-theme="dark"] .overview-image-panel:has(img.overview-photo:not(.overview-photo--card)),
+:root[data-theme="dark"] .cart-page-thumb:has(img:not(.product-photo--card)),
+:root[data-theme="dark"] .checkout-thumb--receipt:has(img:not(.product-photo--card)),
+:root[data-theme="dark"] .history-item-thumb:has(img:not(.product-photo--card)) {
+  background: #ffffff;
+}
+
+:root[data-theme="dark"] .payment-logos img,
+:root[data-theme="dark"] .linked-payment-field > label img {
+  background: #ffffff;
+  padding: 2px 5px;
+  border-radius: 5px;
+}
+
+/* ==========================================================================
+   Badges, Favorites, Carousel Dots & Toast
+   ========================================================================== */
+
+:root[data-theme="dark"] .favorite-btn {
+  background: rgba(15, 23, 32, 0.88);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+:root[data-theme="dark"] .favorite-btn:hover {
+  background: #1b2836;
+  border-color: rgba(248, 113, 113, 0.45);
+}
+
+:root[data-theme="dark"] .favorite-btn.is-favorited,
+:root[data-theme="dark"] .overview-favorite-btn.is-favorited {
+  border-color: rgba(248, 113, 113, 0.4);
+  color: #fca5a5;
+}
+
+:root[data-theme="dark"] .promo-dot {
+  background: #334155;
+}
+
+/* Luminous TCG Rarity Badges in Dark Mode */
+:root[data-theme="dark"] .rarity-badge--common {
+  background: rgba(148, 163, 184, 0.16);
+  color: #cbd5e1;
+}
+
+:root[data-theme="dark"] .rarity-badge--uncommon {
+  background: rgba(56, 189, 248, 0.16);
+  color: #7dd3fc;
+}
+
+:root[data-theme="dark"] .rarity-badge--rare {
+  background: rgba(250, 204, 21, 0.16);
+  color: #fde047;
+}
+
+:root[data-theme="dark"] .rarity-badge--super {
+  background: rgba(251, 146, 60, 0.18);
+  color: #fdba74;
+}
+
+:root[data-theme="dark"] .rarity-badge--ultra {
+  background: rgba(192, 132, 252, 0.18);
+  color: #d8b4fe;
+}
+
+:root[data-theme="dark"] .rarity-badge--mythic {
+  background: rgba(248, 113, 113, 0.18);
+  color: #fca5a5;
+}
+
+:root[data-theme="dark"] .rarity-badge--chase {
+  background: linear-gradient(
+    120deg,
+    rgba(167, 139, 250, 0.28) 0%,
+    rgba(244, 114, 182, 0.24) 50%,
+    rgba(52, 211, 153, 0.24) 100%
+  );
+  color: #e9d5ff;
+}
+
+:root[data-theme="dark"] .toast {
+  background: #1e2d3b;
+  color: #f8fafc;
+  border: 1px solid rgba(159, 237, 114, 0.25);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+}

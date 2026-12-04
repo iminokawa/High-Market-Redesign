@@ -1,0 +1,134 @@
+/* ==========================================================================
+   Print Stylesheet — Single-Page Store Pickup Ticket & Pre-Order Pass
+   ========================================================================== */
+
+@page {
+  size: auto;
+  margin: 10mm;
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+    min-height: 0 !important;
+    height: auto !important;
+  }
+
+  #siteHeader,
+  #siteFooter,
+  #storeCommandBar,
+  #floatingCartBtn,
+  #backToTopBtn,
+  #toast,
+  .back-link,
+  .page-heading,
+  .account-page-heading,
+  #accountProfileSection,
+  #bankDetailsSection,
+  #historyFilterNav,
+  #purchaseHistoryCount,
+  .history-order-header,
+  .history-items,
+  .history-order-footer,
+  .success-check-icon,
+  .order-success-card > h1,
+  .order-success-card > .order-reference,
+  .order-success-card > .primary-button,
+  .pickup-ticket-actions {
+    display: none !important;
+  }
+
+  .page {
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .order-success-card,
+  .figma-frame,
+  .figma-inner-card,
+  .history-order-card {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    min-height: 0 !important;
+    max-width: none !important;
+  }
+
+  body.is-printing-ticket .pickup-ticket:not(.is-printing) {
+    display: none !important;
+  }
+
+  .pickup-ticket-wrap,
+  .history-ticket-drawer {
+    max-width: 500px !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+  }
+
+  .pickup-ticket {
+    max-width: 500px !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    box-shadow: none !important;
+    border: 1.5px solid #15803d !important;
+    background: #ffffff !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .pickup-ticket-banner {
+    padding: 10px 16px !important;
+    background: linear-gradient(97deg, #9fed72 18%, #e7ea93 90%) !important;
+    color: #111827 !important;
+  }
+
+  .pickup-ticket-hero {
+    padding: 12px 16px 10px !important;
+    gap: 2px !important;
+  }
+
+  .pickup-ticket-code {
+    font-size: 24px !important;
+    color: #15803d !important;
+  }
+
+  .pickup-ticket-details {
+    padding: 10px 16px !important;
+    gap: 6px !important;
+  }
+
+  .pickup-ticket-row {
+    font-size: 12px !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+  }
+
+  .pickup-ticket-row strong {
+    text-align: right !important;
+    color: #111827 !important;
+  }
+
+  .pickup-ticket-barcode {
+    padding: 4px 16px 12px !important;
+    gap: 4px !important;
+  }
+
+  .pickup-barcode-svg {
+    height: 34px !important;
+    color: #111827 !important;
+  }
+}

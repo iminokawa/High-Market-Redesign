@@ -1,0 +1,577 @@
+/* ==========================================================================
+   Auth & Onboarding Views — Log In, Sign Up, Password Rules & Welcome Swirl
+   ========================================================================== */
+
+.auth-shell {
+  width: min(580px, 100%);
+  min-height: 540px;
+  margin: 0 auto;
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-modal);
+  padding: 44px 48px 46px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-logo-btn {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  margin-bottom: 24px;
+  width: 96px;
+  height: 96px;
+  display: grid;
+  place-items: center;
+  transition: transform 0.18s ease;
+}
+
+.auth-logo-btn:hover {
+  transform: scale(1.06);
+}
+
+.auth-logo-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.auth-title {
+  margin: 0 0 28px;
+  text-align: center;
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.auth-title .light {
+  font-weight: 300;
+}
+
+.auth-subtitle {
+  margin: -18px 0 24px;
+  text-align: center;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.auth-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.auth-field label {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.auth-field input {
+  width: 100%;
+  height: 48px;
+  padding: 0 20px;
+  border: 2px solid var(--text);
+  border-radius: 33px;
+  background: transparent;
+  color: var(--text);
+  font-size: 16px;
+  outline: 0;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.auth-field input:focus {
+  border-color: var(--green-text);
+  box-shadow: 0 0 0 3px var(--green-focus-ring);
+}
+
+.auth-password-wrap {
+  position: relative;
+  display: block;
+}
+
+.auth-password-wrap input {
+  padding-right: 76px;
+}
+
+.password-toggle-btn {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+  transition: color 0.14s ease, background-color 0.14s ease;
+}
+
+.password-toggle-btn:hover {
+  color: var(--green-text);
+  background: var(--green-soft);
+}
+
+.password-rules {
+  list-style: none;
+  margin: -6px 0 0;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--line-soft);
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.password-rules li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.password-rules li::before {
+  content: "○";
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.password-rules li.met {
+  color: var(--green-text);
+  font-weight: 500;
+}
+
+.password-rules li.met::before {
+  content: "✓";
+  color: var(--green-text);
+}
+
+.auth-error {
+  margin: -8px 0 0;
+  color: var(--sale-red);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.auth-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: -6px;
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--text);
+}
+
+.auth-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.auth-checkbox input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--green);
+  margin: 0;
+}
+
+.auth-text-link {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 300;
+}
+
+.auth-text-link:hover {
+  color: var(--green-text);
+  text-decoration: underline;
+}
+
+.auth-submit-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.auth-submit-row .primary-button {
+  min-width: 196px;
+  min-height: 54px;
+  font-size: 24px;
+}
+
+.auth-switch {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.auth-switch button {
+  border: 0;
+  background: transparent;
+  padding: 0 2px;
+  color: var(--green-text);
+  font-weight: 600;
+}
+
+.auth-switch button:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Welcome Screen & Logo Swirl Choreography
+   ========================================================================== */
+
+.welcome-shell {
+  position: relative;
+  overflow: hidden;
+}
+
+.welcome-logo-stage {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  margin-bottom: 24px;
+  display: grid;
+  place-items: center;
+}
+
+.welcome-logo-btn {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 0;
+}
+
+.welcome-logo-btn img {
+  will-change: transform;
+  transform-origin: center;
+}
+
+.welcome-logo-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 156px;
+  height: 156px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0.45);
+  background: radial-gradient(
+    circle,
+    rgba(159, 237, 114, 0.48) 0%,
+    rgba(34, 197, 94, 0.22) 42%,
+    rgba(21, 128, 61, 0) 72%
+  );
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.welcome-swirl-svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 184px;
+  height: 184px;
+  transform: translate(-50%, -50%);
+  overflow: visible;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.welcome-swirl-burst,
+.welcome-swirl-ambient {
+  transform-box: view-box;
+  transform-origin: 120px 120px;
+}
+
+.swirl-line {
+  stroke-dasharray: 44 120;
+  stroke-dashoffset: 46;
+  opacity: 0;
+}
+
+.swirl-line--inner1,
+.swirl-line--inner2 {
+  stroke-dasharray: 34 120;
+}
+
+.swirl-line--outer1,
+.swirl-line--outer2,
+.swirl-line--outer3 {
+  stroke-dasharray: 28 120;
+}
+
+.welcome-swirl-ambient {
+  opacity: 0;
+}
+
+.welcome-shell.is-welcome-ready .welcome-logo-glow {
+  opacity: 0.22;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.welcome-shell.is-welcome-ready .welcome-swirl-ambient {
+  animation:
+    hmAmbientReveal 0.8s ease-out 0.95s forwards,
+    hmAmbientOrbit 11s linear 0.95s infinite;
+}
+
+.welcome-logo-stage.is-swirl-entering .welcome-logo-btn img {
+  animation: hmWelcomeLogoSpin 1.25s cubic-bezier(0.18, 0.96, 0.32, 1.03) both;
+}
+
+.welcome-logo-stage.is-swirl-entering .welcome-logo-glow {
+  animation: hmSwirlGlow 1.35s ease-out both;
+}
+
+.welcome-logo-stage.is-swirl-entering .welcome-swirl-burst {
+  animation: hmSwirlOrbit 1.35s cubic-bezier(0.16, 0.9, 0.3, 1) both;
+}
+
+.welcome-logo-stage.is-swirl-entering .swirl-line {
+  animation: hmSwirlStroke 1.12s cubic-bezier(0.22, 0.85, 0.32, 1) both;
+}
+
+.welcome-shell.is-welcome-entering .welcome-copy {
+  animation: hmWelcomeRise 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+}
+
+.welcome-shell.is-welcome-entering .welcome-cta {
+  animation: hmWelcomeRise 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
+}
+
+.welcome-logo-stage.is-swirl-replaying .welcome-logo-btn img {
+  animation: hmWelcomeLogoRespin 0.95s cubic-bezier(0.18, 0.96, 0.32, 1.03) both;
+}
+
+.welcome-logo-stage.is-swirl-replaying .welcome-logo-glow {
+  animation: hmSwirlGlow 1.05s ease-out both;
+}
+
+.welcome-logo-stage.is-swirl-replaying .welcome-swirl-burst {
+  animation: hmSwirlOrbit 1.05s cubic-bezier(0.16, 0.9, 0.3, 1) both;
+}
+
+.welcome-logo-stage.is-swirl-replaying .swirl-line {
+  animation: hmSwirlStroke 0.95s cubic-bezier(0.22, 0.85, 0.32, 1) both;
+}
+
+/* Staggered spiral trails */
+.welcome-logo-stage.is-swirl-entering .swirl-line--p1,
+.welcome-logo-stage.is-swirl-replaying .swirl-line--p1 { animation-delay: 0.02s; }
+.welcome-logo-stage.is-swirl-entering .swirl-line--p2,
+.welcome-logo-stage.is-swirl-replaying .swirl-line--p2 { animation-delay: 0.08s; }
+.welcome-logo-stage.is-swirl-entering .swirl-line--p3,
+.welcome-logo-stage.is-swirl-replaying .swirl-line--p3 { animation-delay: 0.14s; }
+.welcome-logo-stage.is-swirl-entering .swirl-line--p4,
+.welcome-logo-stage.is-swirl-replaying .swirl-line--p4 { animation-delay: 0.2s; }
+.welcome-logo-stage.is-swirl-entering .swirl-line--inner1,
+.welcome-logo-stage.is-swirl-replaying .swirl-line--inner1 { animation-delay: 0.06s; }
+.welcome-logo-stage.is-swirl-entering .swirl-line--inner2,
+.welcome-logo-stage.is-swirl-replaying .swirl-line--inner2 { animation-delay: 0.16s; }
+.welcome-logo-stage.is-swirl-entering .swirl-line--outer1,
+.welcome-logo-stage.is-swirl-replaying .swirl-line--outer1 { animation-delay: 0.11s; }
+.welcome-logo-stage.is-swirl-entering .swirl-line--outer2,
+.welcome-logo-stage.is-swirl-replaying .swirl-line--outer2 { animation-delay: 0.21s; }
+.welcome-logo-stage.is-swirl-entering .swirl-line--outer3,
+.welcome-logo-stage.is-swirl-replaying .swirl-line--outer3 { animation-delay: 0.28s; }
+
+@keyframes hmWelcomeLogoSpin {
+  0% { opacity: 0; transform: scale(0.54) rotate(-540deg); }
+  18% { opacity: 1; }
+  74% { transform: scale(1.06) rotate(12deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+@keyframes hmWelcomeLogoRespin {
+  0% { transform: scale(1) rotate(0deg); }
+  20% { transform: scale(0.94) rotate(72deg); }
+  75% { transform: scale(1.05) rotate(368deg); }
+  100% { transform: scale(1) rotate(360deg); }
+}
+
+@keyframes hmSwirlOrbit {
+  0% { transform: rotate(-160deg) scale(0.66); }
+  55% { transform: rotate(32deg) scale(1.02); }
+  100% { transform: rotate(108deg) scale(1.1); }
+}
+
+@keyframes hmSwirlStroke {
+  0% { stroke-dashoffset: 46; opacity: 0; }
+  18% { opacity: 1; }
+  58% { stroke-dashoffset: -38; opacity: 0.95; }
+  100% { stroke-dashoffset: -104; opacity: 0; }
+}
+
+@keyframes hmSwirlGlow {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.4); }
+  32% { opacity: 1; transform: translate(-50%, -50%) scale(1.12); }
+  100% { opacity: 0.24; transform: translate(-50%, -50%) scale(1); }
+}
+
+@keyframes hmAmbientReveal {
+  from { opacity: 0; }
+  to { opacity: 0.42; }
+}
+
+@keyframes hmAmbientOrbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes hmWelcomeRise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.welcome-copy {
+  text-align: center;
+  margin: 4px 0 28px;
+}
+
+.welcome-copy p {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+.welcome-copy h1 {
+  margin: 3px 0 0;
+  font-size: clamp(28px, 3.2vw, 38px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--text);
+}
+
+.welcome-cta {
+  min-width: 224px;
+  min-height: 52px;
+  font-size: 21px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome-logo-stage.is-swirl-entering .welcome-logo-btn img,
+  .welcome-logo-stage.is-swirl-entering .welcome-logo-glow,
+  .welcome-logo-stage.is-swirl-entering .welcome-swirl-burst,
+  .welcome-logo-stage.is-swirl-entering .swirl-line,
+  .welcome-shell.is-welcome-ready .welcome-swirl-ambient,
+  .welcome-shell.is-welcome-entering .welcome-copy,
+  .welcome-shell.is-welcome-entering .welcome-cta,
+  .welcome-logo-stage.is-swirl-replaying .welcome-logo-btn img,
+  .welcome-logo-stage.is-swirl-replaying .welcome-logo-glow,
+  .welcome-logo-stage.is-swirl-replaying .welcome-swirl-burst,
+  .welcome-logo-stage.is-swirl-replaying .swirl-line {
+    animation: none;
+  }
+
+  .welcome-logo-glow {
+    opacity: 0.2;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .welcome-swirl-ambient {
+    opacity: 0.35;
+  }
+}
+
+/* ==========================================================================
+   Responsive Overrides
+   ========================================================================== */
+
+@media (max-width: 620px) {
+  .auth-shell {
+    width: 100%;
+    max-width: 100%;
+    min-height: 460px;
+    padding: 32px 22px 34px;
+    border-radius: 20px;
+  }
+
+  .auth-logo-btn,
+  .welcome-logo-stage {
+    width: 72px;
+    height: 72px;
+    margin-bottom: 16px;
+  }
+
+  .welcome-logo-btn {
+    margin-bottom: 0;
+  }
+
+  .welcome-logo-glow {
+    width: 118px;
+    height: 118px;
+  }
+
+  .welcome-swirl-svg {
+    width: 140px;
+    height: 140px;
+  }
+
+  .auth-title {
+    font-size: 23px;
+    margin-bottom: 20px;
+  }
+
+  .auth-field label {
+    font-size: 15px;
+  }
+
+  .auth-field input {
+    height: 44px;
+    font-size: 15px;
+  }
+
+  .auth-meta-row {
+    font-size: 13.5px;
+  }
+
+  .auth-submit-row .primary-button,
+  .welcome-cta {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    font-size: 19px;
+  }
+
+  .welcome-copy {
+    margin: 2px 0 24px;
+  }
+
+  .welcome-copy p {
+    font-size: 18px;
+  }
+
+  .welcome-copy h1 {
+    margin-top: 2px;
+    font-size: 28px;
+  }
+}

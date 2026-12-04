@@ -1,0 +1,365 @@
+/* ==========================================================================
+   Product Overview Page — Two-Panel Showcase, Price Block, CTAs & Pre-Order
+   ========================================================================== */
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.85fr) minmax(0, 1.6fr);
+  gap: 16px;
+}
+
+/* Left Image Showcase Panel */
+.overview-image-panel {
+  background: var(--surface);
+  border-radius: var(--radius-inner);
+  min-height: 380px;
+  padding: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.overview-image-panel img.overview-photo {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 330px;
+  object-fit: contain;
+  display: block;
+}
+
+.overview-image-panel img.overview-photo--card {
+  border-radius: 14px;
+  box-shadow: 0 12px 28px rgba(17, 24, 39, 0.28);
+}
+
+.overview-image-panel .product-box {
+  width: 210px;
+  height: 270px;
+  max-width: none;
+  padding: 16px;
+  border-radius: 14px;
+}
+
+.overview-image-panel .box-brand {
+  font-size: 11px;
+}
+
+.overview-image-panel .box-mark {
+  font-size: 72px;
+}
+
+.overview-image-panel .box-title {
+  font-size: 11px;
+}
+
+/* Right Product Details Panel */
+.overview-details-panel {
+  background: var(--surface);
+  border-radius: var(--radius-inner);
+  padding: 26px 32px;
+  display: flex;
+  flex-direction: column;
+}
+
+.overview-top-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.overview-meta-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.overview-meta-left .rarity-badge {
+  margin: 0;
+}
+
+.overview-category {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.overview-top-meta .overview-category {
+  margin-bottom: 0;
+}
+
+.overview-favorite-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--surface-elevated);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+}
+
+.overview-favorite-btn .favorite-btn-label {
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
+
+.overview-favorite-btn .fav-icon-stack {
+  width: 18px;
+  height: 18px;
+}
+
+.overview-favorite-btn:hover {
+  border-color: var(--sale-red);
+  color: var(--sale-red);
+  transform: translateY(-1px);
+}
+
+.overview-favorite-btn.is-favorited {
+  border-color: rgba(220, 38, 38, 0.25);
+  background: var(--danger-soft);
+  color: var(--sale-red);
+}
+
+.overview-title {
+  margin: 0 0 10px;
+  font-size: clamp(22px, 2.2vw, 30px);
+  font-weight: 600;
+  line-height: 1.22;
+  color: var(--text);
+}
+
+.overview-price-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  margin-bottom: 20px;
+}
+
+.overview-price {
+  color: var(--green-text);
+  font-size: clamp(28px, 2.6vw, 38px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.overview-price--sale {
+  color: var(--sale-red);
+}
+
+.overview-original-price {
+  order: -1;
+  color: var(--muted);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-decoration: line-through;
+}
+
+/* Pre-Order Allocation Banner */
+.overview-preorder-banner {
+  margin-bottom: 18px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1.5px solid var(--green-border-soft);
+  background: var(--surface-tint);
+  display: grid;
+  gap: 6px;
+}
+
+.overview-preorder-banner-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.overview-release-date {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.overview-preorder-banner p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.overview-add-preorder-btn {
+  min-height: 46px;
+  padding: 0 22px;
+  font-size: 16px;
+}
+
+.overview-preorder-cta {
+  min-width: 196px;
+}
+
+/* Quantity + Purchase CTA Row */
+.overview-purchase-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.overview-qty-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.overview-qty-label {
+  font-size: 18px;
+  font-weight: 300;
+  color: var(--text);
+}
+
+.overview-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.overview-cta-group .add-cart-pill,
+.overview-cta-group .buy-button {
+  min-height: 46px;
+  font-size: 17px;
+}
+
+.overview-cta-group .buy-button {
+  min-width: 156px;
+}
+
+/* Product Description & Contents */
+.overview-description {
+  margin-top: 18px;
+  color: var(--text-strong);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.overview-description h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-strong);
+}
+
+.overview-description p {
+  margin: 0 0 9px;
+}
+
+.overview-contents-list {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 4px;
+}
+
+/* ==========================================================================
+   Responsive Overrides
+   ========================================================================== */
+
+@media (max-width: 1120px) {
+  .overview-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .overview-image-panel {
+    min-height: 300px;
+  }
+}
+
+@media (max-width: 620px) {
+  .overview-details-panel {
+    padding: 18px 16px;
+  }
+
+  .overview-image-panel {
+    min-height: 220px;
+    padding: 16px;
+  }
+
+  .overview-image-panel img.overview-photo {
+    max-height: 210px;
+  }
+
+  .overview-image-panel .product-box {
+    width: 150px;
+    height: 196px;
+  }
+
+  .overview-image-panel .box-mark {
+    font-size: 52px;
+  }
+
+  .overview-top-meta {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .overview-title {
+    font-size: 20px;
+  }
+
+  .overview-price {
+    font-size: 28px;
+  }
+
+  .overview-purchase-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .overview-qty-group {
+    justify-content: space-between;
+  }
+
+  .overview-cta-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .overview-cta-group .add-cart-pill,
+  .overview-cta-group .buy-button,
+  .overview-cta-group .overview-add-preorder-btn {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0 12px;
+    font-size: 14px;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 400px) {
+  .overview-cta-group {
+    grid-template-columns: 1fr;
+  }
+}

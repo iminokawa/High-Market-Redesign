@@ -1,0 +1,274 @@
+/* ==========================================================================
+   Purchase History — Order Cards, Status Pills, Buy Again & Ticket Drawer
+   ========================================================================== */
+
+.history-list {
+  display: grid;
+  gap: 20px;
+}
+
+.history-order-card {
+  background: var(--surface-subtle);
+  border: 1px solid var(--line-soft);
+  border-radius: 20px;
+  padding: 20px 24px;
+  display: grid;
+  gap: 16px;
+}
+
+.history-order-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.history-order-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.history-order-meta strong {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.history-order-meta span {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Order Status Badges */
+.history-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.history-status--completed {
+  background: var(--green-soft);
+  color: var(--green-text);
+}
+
+.history-status--processing {
+  background: var(--warning-soft);
+  color: var(--warning-text);
+}
+
+.history-status--preorder {
+  background: var(--info-soft);
+  color: var(--info-text);
+}
+
+/* Order Line Items */
+.history-items {
+  display: grid;
+  gap: 14px;
+}
+
+.history-item-row {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 18px;
+}
+
+.history-item-thumb {
+  width: 78px;
+  height: 92px;
+  background: var(--surface);
+  border-radius: 16px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  overflow: hidden;
+}
+
+.history-item-thumb img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.history-item-thumb img.product-photo--card {
+  border-radius: 5px;
+  box-shadow: 0 3px 8px rgba(17, 24, 39, 0.22);
+}
+
+.history-item-thumb .product-box {
+  width: 54px;
+  height: 70px;
+  padding: 4px;
+  border-width: 2px;
+}
+
+.history-item-thumb .box-brand,
+.history-item-thumb .box-title {
+  display: none;
+}
+
+.history-item-thumb .box-mark {
+  font-size: 24px;
+}
+
+.history-item-info strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.history-item-info strong:hover {
+  color: var(--green-text);
+}
+
+.history-item-info span {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.history-item-qty {
+  font-size: 14px;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.history-item-price {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+/* Order Footer, Buy Again & Collapsible Ticket Drawer */
+.history-order-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-soft);
+  background: transparent;
+}
+
+.history-footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.history-order-total {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--green-text);
+}
+
+.buy-again-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--cart-yellow);
+  color: var(--cart-yellow-ink);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.buy-again-btn:hover {
+  background: var(--cart-dark);
+  color: var(--cart-yellow);
+}
+
+.history-ticket-drawer {
+  margin-top: 4px;
+}
+
+.history-ticket-drawer .pickup-ticket {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.history-empty {
+  text-align: center;
+  padding: 36px 20px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* ==========================================================================
+   Responsive Overrides
+   ========================================================================== */
+
+@media (max-width: 620px) {
+  .history-order-card {
+    padding: 14px;
+    border-radius: 16px;
+  }
+
+  .history-order-meta strong {
+    font-size: 15px;
+  }
+
+  .history-order-meta span {
+    font-size: 12.5px;
+  }
+
+  .history-item-row {
+    grid-template-columns: 60px minmax(0, 1fr);
+    gap: 6px 12px;
+  }
+
+  .history-item-thumb {
+    width: 60px;
+    height: 72px;
+    grid-row: span 3;
+  }
+
+  .history-item-info strong {
+    font-size: 14px;
+  }
+
+  .history-item-qty,
+  .history-item-price {
+    grid-column: 2;
+    font-size: 14px;
+  }
+
+  .history-order-footer {
+    gap: 10px;
+  }
+
+  .history-order-total {
+    font-size: 17px;
+  }
+}

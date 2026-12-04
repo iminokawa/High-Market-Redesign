@@ -1,0 +1,184 @@
+/* ==========================================================================
+   Shared Sticky Receipt Summary Card (My Cart, Checkout & Pre-Order Reserve)
+   ========================================================================== */
+
+.receipt-summary-card {
+  position: sticky;
+  top: calc(var(--header-height) + 12px);
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: 20px;
+  box-shadow: var(--shadow-card);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.receipt-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.receipt-card-header h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.receipt-count-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-muted);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.receipt-lines-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-height: calc(100vh - 430px);
+  min-height: 44px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 4px;
+}
+
+.receipt-items-scroll {
+  max-height: calc(100vh - 460px);
+  min-height: 76px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.receipt-empty-hint {
+  margin: 4px 0;
+  padding: 12px 6px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.receipt-mini-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 10px;
+  width: 100%;
+  font-size: 13px;
+}
+
+.receipt-mini-name {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  min-width: 0;
+  color: var(--text-secondary);
+}
+
+.receipt-mini-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.receipt-mini-qty {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.receipt-mini-line strong {
+  color: var(--text);
+  font-weight: 600;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.receipt-divider {
+  height: 1px;
+  border-top: 1.5px dashed var(--line);
+}
+
+.receipt-meta-rows {
+  display: grid;
+  gap: 6px;
+}
+
+.receipt-meta-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.receipt-meta-row span {
+  color: var(--muted);
+}
+
+.receipt-meta-row strong {
+  color: var(--text);
+  font-weight: 600;
+  text-align: right;
+}
+
+.receipt-total-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.receipt-total-row > span {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.cart-grand-total {
+  color: var(--green-text);
+  font-size: 22px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.receipt-cta-btn {
+  width: 100%;
+  min-height: 46px;
+  font-size: 15.5px;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Responsive Overrides
+   ========================================================================== */
+
+@media (max-width: 960px) {
+  .receipt-summary-card {
+    position: sticky;
+    bottom: 10px;
+    top: auto;
+    z-index: 20;
+  }
+
+  .receipt-lines-scroll,
+  .receipt-items-scroll {
+    max-height: 150px;
+  }
+}
+
+@media (max-width: 620px) {
+  .cart-grand-total {
+    font-size: 20px;
+  }
+}

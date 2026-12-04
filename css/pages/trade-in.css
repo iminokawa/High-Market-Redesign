@@ -1,0 +1,278 @@
+/* ==========================================================================
+   Sell Your Cards (Trade-In) Page — Form, Custom Dropdown & Trade List
+   ========================================================================== */
+
+.trade-form {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 0.9fr 1.5fr auto;
+  gap: 14px;
+  align-items: end;
+  padding: 24px;
+  background: var(--surface);
+  border-radius: var(--radius-inner);
+}
+
+.trade-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.trade-form input,
+.trade-form select {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  padding: 0 12px;
+  border: 2px solid var(--input-border);
+  border-radius: 10px;
+  background: var(--input-bg);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 400;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.trade-form input:focus,
+.trade-form select:focus {
+  outline: 0;
+  border-color: var(--green-text);
+  box-shadow: 0 0 0 3px var(--green-focus-ring);
+}
+
+.trade-form input[type="file"] {
+  padding: 4px 10px 4px 4px;
+  font-size: 13px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.trade-form input[type="file"]::file-selector-button,
+.trade-form input[type="file"]::-webkit-file-upload-button {
+  height: 30px;
+  line-height: 30px;
+  margin-right: 10px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--cart-yellow);
+  color: var(--cart-yellow-ink);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.trade-form input[type="file"]::file-selector-button:hover,
+.trade-form input[type="file"]::-webkit-file-upload-button:hover {
+  background: var(--cart-dark);
+  color: var(--cart-yellow);
+}
+
+.trade-dropdown {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+.trade-dropdown .sort-trigger {
+  width: 100%;
+  height: 42px;
+  padding: 0 10px 0 12px;
+  justify-content: space-between;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.trade-dropdown .sort-current {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 400;
+}
+
+.trade-dropdown .sort-menu {
+  left: 0;
+  right: auto;
+  min-width: 100%;
+  transform-origin: top left;
+}
+
+.trade-dropdown.open .sort-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+.trade-dropdown.open .sort-trigger {
+  border-color: var(--green-text);
+  background: var(--surface-tint);
+  box-shadow: 0 0 0 3px var(--green-focus-ring);
+}
+
+.trade-dropdown.open .sort-chevron {
+  transform: rotate(180deg);
+}
+
+.trade-form .primary-button {
+  min-height: 42px;
+  font-size: 15px;
+  padding: 0 20px;
+}
+
+.small-note {
+  margin: 14px 4px 28px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Trade-In List & Entries */
+.trade-list-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 14px;
+}
+
+.trade-list-heading span {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.trade-list {
+  display: grid;
+  gap: 12px;
+}
+
+.list-empty {
+  margin: 0;
+  padding: 36px;
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  color: var(--muted);
+  text-align: center;
+  font-size: 15px;
+}
+
+.trade-entry {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: center;
+  padding: 16px 20px;
+  background: var(--surface);
+  border-radius: 18px;
+  box-shadow: var(--shadow-card);
+}
+
+.trade-photos {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  touch-action: pan-x pan-y;
+}
+
+.trade-photos img,
+.no-photo {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid var(--line-soft);
+}
+
+.no-photo {
+  display: grid;
+  place-items: center;
+  background: var(--surface-muted);
+  color: var(--muted);
+  font-size: 10px;
+  text-align: center;
+  padding: 4px;
+}
+
+.trade-entry-copy strong,
+.trade-entry-copy span,
+.trade-entry-copy small {
+  display: block;
+}
+
+.trade-entry-copy strong {
+  font-size: 16px;
+  color: var(--text);
+}
+
+.trade-entry-copy span {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+.trade-entry-copy small {
+  color: var(--green-text);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.trade-submit-row {
+  margin-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  background: var(--surface);
+  border-radius: 18px;
+  box-shadow: var(--shadow-card);
+}
+
+.trade-submit-row p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ==========================================================================
+   Responsive Overrides
+   ========================================================================== */
+
+@media (max-width: 1120px) {
+  .trade-form {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .trade-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .trade-form {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+
+  .trade-entry {
+    grid-template-columns: 76px minmax(0, 1fr) auto;
+    gap: 12px;
+    padding: 12px 14px;
+  }
+
+  .trade-submit-row {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px;
+  }
+}

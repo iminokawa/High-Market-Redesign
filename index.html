@@ -1,0 +1,2418 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#9fed72" />
+    <meta
+      name="description"
+      content="High Market — Trading Card Game storefront for Pokémon, Magic: The Gathering, Lorcana, and Riftbound cards, boxes, pre-orders, store pickup in Cubao, trade-ins, and store events."
+    />
+    <title>High Market</title>
+    <link rel="icon" type="image/svg+xml" href="assets/high-market-logo.svg" />
+
+    <!-- Open Graph / Social Link Preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="High Market" />
+    <meta property="og:url" content="https://redesign-highmarket.vercel.app/" />
+    <meta property="og:title" content="High Market — Trading Card Games &amp; Storefront" />
+    <meta
+      property="og:description"
+      content="Shop Pokémon, Magic: The Gathering, Lorcana, and Riftbound singles, sealed packs &amp; boxes, pre-orders, Cubao store pickup, trade-ins, and store events."
+    />
+    <meta property="og:image" content="https://redesign-highmarket.vercel.app/assets/og-banner.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="High Market — Trading Card Games, Singles, Packs &amp; Boxes, and Store Events"
+    />
+
+    <!-- Twitter / X & Discord Large Card Preview -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="High Market — Trading Card Games &amp; Storefront" />
+    <meta
+      name="twitter:description"
+      content="Shop Pokémon, Magic: The Gathering, Lorcana, and Riftbound singles, sealed packs &amp; boxes, pre-orders, Cubao store pickup, trade-ins, and store events."
+    />
+    <meta name="twitter:image" content="https://redesign-highmarket.vercel.app/assets/og-banner.png" />
+
+    <!-- Fonts (Inter — matches Figma High Market Branding) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    />
+
+    <!-- Prevent light flash when Dark Mode is saved -->
+    <script>
+      try {
+        if (localStorage.getItem("high_market_v2_theme") === "dark") {
+          document.documentElement.dataset.theme = "dark";
+        }
+      } catch {}
+    </script>
+
+    <!-- Stylesheets — Modular Load Order: base -> layout -> components -> pages -> themes -->
+    <!-- Base -->
+    <link rel="stylesheet" href="css/base/tokens.css" />
+    <link rel="stylesheet" href="css/base/reset.css" />
+    <link rel="stylesheet" href="css/base/primitives.css" />
+
+    <!-- Layout -->
+    <link rel="stylesheet" href="css/layout/header.css" />
+    <link rel="stylesheet" href="css/layout/command-bar.css" />
+    <link rel="stylesheet" href="css/layout/footer.css" />
+
+    <!-- Shared Components -->
+    <link rel="stylesheet" href="css/components/product-card.css" />
+    <link rel="stylesheet" href="css/components/receipt-card.css" />
+    <link rel="stylesheet" href="css/components/pickup-ticket.css" />
+    <link rel="stylesheet" href="css/components/overlays.css" />
+
+    <!-- Pages -->
+    <link rel="stylesheet" href="css/pages/home.css" />
+    <link rel="stylesheet" href="css/pages/catalog.css" />
+    <link rel="stylesheet" href="css/pages/product-overview.css" />
+    <link rel="stylesheet" href="css/pages/preorders.css" />
+    <link rel="stylesheet" href="css/pages/cart.css" />
+    <link rel="stylesheet" href="css/pages/checkout.css" />
+    <link rel="stylesheet" href="css/pages/order-status.css" />
+    <link rel="stylesheet" href="css/pages/auth.css" />
+    <link rel="stylesheet" href="css/pages/account.css" />
+    <link rel="stylesheet" href="css/pages/addresses.css" />
+    <link rel="stylesheet" href="css/pages/purchase-history.css" />
+    <link rel="stylesheet" href="css/pages/trade-in.css" />
+    <link rel="stylesheet" href="css/pages/events.css" />
+
+    <!-- Themes & Print -->
+    <link rel="stylesheet" href="css/themes/dark-mode.css" />
+    <link rel="stylesheet" href="css/themes/print.css" />
+
+    <!-- Data Modules -->
+    <script src="js/data/games.js" defer></script>
+    <script src="js/data/catalog.js" defer></script>
+    <script src="js/data/events.js" defer></script>
+
+    <!-- Core State & Utilities -->
+    <script src="js/core/state.js" defer></script>
+    <script src="js/core/utils.js" defer></script>
+
+    <!-- Shared Components -->
+    <script src="js/components/productCard.js" defer></script>
+    <script src="js/components/pickupTicket.js" defer></script>
+
+    <!-- Page Modules -->
+    <script src="js/pages/home.js" defer></script>
+    <script src="js/pages/catalogPages.js" defer></script>
+    <script src="js/pages/productOverview.js" defer></script>
+    <script src="js/pages/auth.js" defer></script>
+    <script src="js/pages/account.js" defer></script>
+    <script src="js/pages/events.js" defer></script>
+    <script src="js/pages/tradeIn.js" defer></script>
+    <script src="js/pages/cart.js" defer></script>
+    <script src="js/pages/shipping.js" defer></script>
+    <script src="js/pages/preorders.js" defer></script>
+    <script src="js/pages/checkout.js" defer></script>
+
+    <!-- Router & Entry Point -->
+    <script src="js/router.js" defer></script>
+    <script src="js/main.js" defer></script>
+  </head>
+  <body>
+    <!-- =================================================================== -->
+    <!-- Site Header (Figma Gradient Bar + Wordmark + Center Logo + Auth)    -->
+    <!-- =================================================================== -->
+    <header class="site-header" id="siteHeader">
+      <div class="brand-bar">
+        <a class="wordmark" href="#home" data-page="home">
+          <img src="assets/high-market-wordmark.svg" alt="High Market" />
+        </a>
+
+        <a class="brand-mark" href="#home" data-page="home" aria-label="High Market home">
+          <img src="assets/high-market-logo.svg" alt="" />
+        </a>
+
+        <div class="header-auth">
+          <!-- Shown when logged out (Figma Home 18:144) -->
+          <div class="header-auth-links" id="headerAuthLinks">
+            <button type="button" class="auth-link-btn" data-page="login">Log In</button>
+            <button type="button" class="auth-link-btn" data-page="signup">Sign In</button>
+          </div>
+
+          <!-- Shown when signed in (Figma Product 64:320) -->
+          <div id="headerAccountControl" hidden>
+            <button
+              type="button"
+              class="account-trigger"
+              id="accountMenuButton"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              aria-label="Account menu"
+            >
+              <img src="assets/figma/account-circle.svg" alt="" />
+            </button>
+            <div class="account-popover" id="accountPopover" role="menu">
+              <span class="account-popover-name" id="accountPopoverName">Juan Dela Cruz</span>
+              <button type="button" class="popover-account-btn" data-page="account" role="menuitem">
+                Account
+              </button>
+              <button type="button" class="popover-account-btn" data-page="favorites" role="menuitem">
+                Favorites
+              </button>
+              <button
+                type="button"
+                class="popover-theme-btn"
+                id="darkModeToggleBtn"
+                role="menuitemcheckbox"
+                aria-checked="false"
+              >
+                <span class="popover-theme-label">
+                  <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path
+                      d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2" />
+                    <path
+                      d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  <span>Dark Mode</span>
+                </span>
+                <span class="theme-switch-track" aria-hidden="true">
+                  <span class="theme-switch-thumb"></span>
+                </span>
+              </button>
+              <div class="popover-divider" aria-hidden="true"></div>
+              <button type="button" class="popover-signout-btn" id="signOutButton" role="menuitem">
+                Sign Out
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- Storefront Search Box, My Cart Pill & Category Nav (Figma 45:59)    -->
+    <!-- =================================================================== -->
+    <div class="store-command-bar" id="storeCommandBar">
+      <div class="command-search-row">
+        <form class="global-search-form" id="globalSearchForm" role="search">
+          <input
+            id="globalSearchInput"
+            type="search"
+            placeholder="Search for products"
+            aria-label="Search for products"
+          />
+          <button type="submit" aria-label="Search">
+            <img src="assets/figma/search.svg" alt="" />
+          </button>
+        </form>
+
+        <button type="button" class="cart-button" id="cartButton" data-page="cart">
+          <span>My Cart</span>
+          <span class="cart-count-bubble is-empty" id="cartCount">0</span>
+        </button>
+      </div>
+
+      <nav class="primary-nav" aria-label="Store categories">
+        <button type="button" class="nav-button active" data-page="home">Home</button>
+        <button type="button" class="nav-button" data-page="products">Products</button>
+        <button type="button" class="nav-button nav-button--favorites" data-page="preorders">
+          <span>Pre Order</span>
+          <span class="nav-count-bubble nav-count-bubble--preorder" id="preorderQueueCount" hidden>0</span>
+        </button>
+
+        <div class="nav-dropdown">
+          <button
+            type="button"
+            class="nav-button"
+            id="singlesMenuButton"
+            data-page="singles"
+            data-game="all"
+            aria-haspopup="true"
+            aria-expanded="false"
+          >
+            Singles <img class="nav-chevron" src="assets/figma/expand-more.svg" alt="" />
+          </button>
+          <div class="dropdown-menu" id="singlesMenu">
+            <button type="button" data-page="singles" data-game="all">All Singles</button>
+            <button type="button" data-page="singles" data-game="mtg">Magic: The Gathering</button>
+            <button type="button" data-page="singles" data-game="pokemon">Pokémon</button>
+            <button type="button" data-page="singles" data-game="lorcana">Lorcana</button>
+            <button type="button" data-page="singles" data-game="riftbound">Riftbound</button>
+          </div>
+        </div>
+
+        <button type="button" class="nav-button" data-page="packs">Packs &amp; Boxes</button>
+        <button type="button" class="nav-button" data-page="accessories">Accessories</button>
+        <button type="button" class="nav-button" data-page="sell">Sell Your Cards</button>
+        <button type="button" class="nav-button" data-page="events">Events</button>
+        <span class="nav-separator" aria-hidden="true"></span>
+        <button type="button" class="nav-button nav-button--favorites" data-page="favorites">
+          <span>Favorites</span>
+          <span class="nav-count-bubble" id="favoritesCount" hidden>0</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- Main Page Views                                                     -->
+    <!-- =================================================================== -->
+    <main class="page">
+      <!-- 1. Home View (Figma 18:133 + v1 Store Highlights) -->
+      <section class="page-view" id="homeView">
+        <div class="home-promo-grid">
+          <article class="promo-card promo-card--featured promo-carousel" id="homeFeaturedPromo" aria-live="polite"></article>
+          <article class="promo-card promo-carousel" id="homeStorePromo" aria-live="polite"></article>
+        </div>
+
+        <section class="home-block">
+          <div class="section-title">
+            <h2>Events this week</h2>
+            <button type="button" class="text-button" data-page="events">
+              All events <span aria-hidden="true">→</span>
+            </button>
+          </div>
+          <div class="home-event-grid" id="homeEvents"></div>
+        </section>
+
+        <section class="home-block">
+          <div class="section-title">
+            <h2>MTG pre-release</h2>
+            <button type="button" class="text-button" data-page="events">
+              Event details <span aria-hidden="true">→</span>
+            </button>
+          </div>
+          <article class="release-banner">
+            <div class="release-symbol" aria-hidden="true">✦</div>
+            <div>
+              <span class="eyebrow">MAGIC: THE GATHERING</span>
+              <h3>Pre-release weekend</h3>
+              <p>Set, dates, and registration details coming soon.</p>
+            </div>
+            <button type="button" class="small-green-button" data-page="events">View events</button>
+          </article>
+        </section>
+
+        <section class="home-block">
+          <div class="section-title">
+            <h2>Hot Riftbound &amp; Featured Releases</h2>
+            <button type="button" class="text-button" data-page="products">
+              Shop all <span aria-hidden="true">→</span>
+            </button>
+          </div>
+          <div class="product-grid home-product-grid" id="homeRiftbound"></div>
+        </section>
+      </section>
+
+      <!-- 2. Products View (Figma 18:83 — Unified Storefront Catalog) -->
+      <section class="page-view" id="productsView" hidden>
+        <div class="catalog-header">
+          <div class="catalog-header-left">
+            <h1>Products</h1>
+            <span class="result-count" id="productsCount">showing 1-16 of 50</span>
+          </div>
+          <div class="catalog-header-right">
+            <label class="sort-control">
+              Sort by:
+              <select id="productsSort" aria-label="Sort products">
+                <option value="featured">Featured</option>
+                <option value="high">Highest price</option>
+                <option value="low">Lowest price</option>
+                <option value="rarity-high">Highest rarity</option>
+                <option value="rarity-low">Lowest rarity</option>
+              </select>
+            </label>
+            <nav class="mini-nav" id="productsGameNav" aria-label="Filter products by game">
+              <button type="button" data-game="all">All</button>
+              <button type="button" data-game="sale">On Sale</button>
+              <button type="button" data-game="pokemon">Pokémon</button>
+              <button type="button" data-game="mtg">Magic: The Gathering</button>
+              <button type="button" data-game="lorcana">Lorcana</button>
+              <button type="button" data-game="riftbound">Riftbound</button>
+            </nav>
+          </div>
+        </div>
+
+        <div class="product-grid" id="productsGrid" aria-live="polite"></div>
+        <p class="empty-state" id="productsEmpty" hidden>No products match your search.</p>
+        <nav class="pagination" id="productsPagination" aria-label="Products pages"></nav>
+      </section>
+
+      <!-- 3. Pre-Orders View (Figma 45:3330) -->
+      <section class="page-view" id="preordersView" hidden>
+        <div class="catalog-header">
+          <div class="catalog-header-left">
+            <h1>Pre-Order</h1>
+            <span class="result-count" id="preordersCount"></span>
+          </div>
+          <div class="catalog-header-right">
+            <label class="sort-control">
+              Sort by:
+              <select id="preordersSort" aria-label="Sort pre-orders">
+                <option value="featured">Featured</option>
+                <option value="high">Highest price</option>
+                <option value="low">Lowest price</option>
+                <option value="rarity-high">Highest rarity</option>
+                <option value="rarity-low">Lowest rarity</option>
+              </select>
+            </label>
+            <nav class="mini-nav" id="preordersGameNav" aria-label="Filter pre-orders by game">
+              <button type="button" data-game="all">All</button>
+              <button type="button" data-game="pokemon">Pokémon</button>
+              <button type="button" data-game="mtg">Magic: The Gathering</button>
+              <button type="button" data-game="lorcana">Lorcana</button>
+              <button type="button" data-game="riftbound">Riftbound</button>
+            </nav>
+          </div>
+        </div>
+
+        <div class="preorder-queue-bar" id="preorderQueueBar" hidden aria-live="polite">
+          <div class="preorder-queue-copy">
+            <span class="default-pill-badge">PRE-ORDER QUEUE</span>
+            <strong id="preorderQueueSummary">0 items queued</strong>
+            <span class="preorder-queue-sub" id="preorderQueueSub"></span>
+          </div>
+          <div class="preorder-queue-actions">
+            <button type="button" class="secondary-button small-pill-btn" id="clearPreorderQueueBtn">
+              Clear
+            </button>
+            <button type="button" class="primary-button small-pill-btn" id="proceedPreorderQueueBtn">
+              Proceed to Pre-Order
+            </button>
+          </div>
+        </div>
+
+        <div class="product-grid" id="preordersGrid" aria-live="polite"></div>
+        <p class="empty-state" id="preordersEmpty" hidden>No pre-orders match your search.</p>
+      </section>
+
+      <!-- 4. Product Overview View (Figma 45:3686) -->
+      <section class="page-view" id="productOverviewView" hidden>
+        <button type="button" class="back-link" id="overviewBackBtn">
+          <img src="assets/figma/arrow-back.svg" alt="" />
+          <span id="overviewBackLabel">Back to Products</span>
+        </button>
+
+        <div class="figma-frame">
+          <div class="overview-grid" id="productOverviewContent"></div>
+        </div>
+      </section>
+
+      <!-- 6. Singles View (v1 Preserved & Restyled in v2) -->
+      <section class="page-view" id="singlesView" hidden>
+        <div class="catalog-header">
+          <div class="catalog-header-left">
+            <h1 id="singlesTitle">Singles</h1>
+            <span class="result-count" id="singlesCount"></span>
+          </div>
+          <div class="catalog-header-right">
+            <label class="sort-control">
+              Sort by:
+              <select id="singlesSort" aria-label="Sort singles">
+                <option value="featured">Featured</option>
+                <option value="high">Highest price</option>
+                <option value="low">Lowest price</option>
+                <option value="rarity-high">Highest rarity</option>
+                <option value="rarity-low">Lowest rarity</option>
+              </select>
+            </label>
+            <nav class="mini-nav" id="singlesGameNav" aria-label="Filter singles by game">
+              <button type="button" data-game="all">All</button>
+              <button type="button" data-game="pokemon">Pokémon</button>
+              <button type="button" data-game="mtg">Magic: The Gathering</button>
+              <button type="button" data-game="lorcana">Lorcana</button>
+              <button type="button" data-game="riftbound">Riftbound</button>
+            </nav>
+          </div>
+        </div>
+
+        <div class="singles-subtoolbar">
+          <div class="filter-groups" id="singlesFilters"></div>
+        </div>
+
+        <div class="product-grid" id="singlesGrid" aria-live="polite"></div>
+        <p class="empty-state" id="singlesEmpty" hidden>No singles match these filters.</p>
+      </section>
+
+      <!-- 7. Packs & Boxes View (v1 Preserved & Restyled in v2) -->
+      <section class="page-view" id="packsView" hidden>
+        <div class="catalog-header">
+          <div class="catalog-header-left">
+            <h1>Packs &amp; Boxes</h1>
+            <span class="result-count" id="packsCount"></span>
+          </div>
+          <div class="catalog-header-right">
+            <label class="sort-control">
+              Sort by:
+              <select id="packsSort" aria-label="Sort packs and boxes">
+                <option value="featured">Featured</option>
+                <option value="high">Highest price</option>
+                <option value="low">Lowest price</option>
+                <option value="rarity-high">Highest rarity</option>
+                <option value="rarity-low">Lowest rarity</option>
+              </select>
+            </label>
+            <nav class="mini-nav" id="packsGameNav" aria-label="Filter packs by game">
+              <button type="button" data-game="all">All</button>
+              <button type="button" data-game="pokemon">Pokémon</button>
+              <button type="button" data-game="mtg">Magic: The Gathering</button>
+              <button type="button" data-game="lorcana">Lorcana</button>
+              <button type="button" data-game="riftbound">Riftbound</button>
+            </nav>
+          </div>
+        </div>
+
+        <div class="product-grid" id="packsGrid" aria-live="polite"></div>
+        <p class="empty-state" id="packsEmpty" hidden>No packs match your search.</p>
+        <nav class="pagination" id="packsPagination" aria-label="Packs pages"></nav>
+      </section>
+
+      <!-- 8. Accessories View (v1 Preserved & Restyled in v2) -->
+      <section class="page-view" id="accessoriesView" hidden>
+        <div class="catalog-header">
+          <div class="catalog-header-left">
+            <h1>Accessories</h1>
+            <span class="result-count" id="accessoriesCount"></span>
+          </div>
+          <div class="catalog-header-right">
+            <label class="sort-control">
+              Sort by:
+              <select id="accessoriesSort" aria-label="Sort accessories">
+                <option value="featured">Featured</option>
+                <option value="high">Highest price</option>
+                <option value="low">Lowest price</option>
+                <option value="rarity-high">Highest rarity</option>
+                <option value="rarity-low">Lowest rarity</option>
+              </select>
+            </label>
+            <nav class="mini-nav" id="accessoryTypeNav" aria-label="Filter accessories">
+              <button type="button" data-type="all">All</button>
+              <button type="button" data-type="Playmats">Playmats</button>
+              <button type="button" data-type="Outer Sleeves">Outer Sleeves</button>
+              <button type="button" data-type="Inner Sleeves">Inner Sleeves</button>
+              <button type="button" data-type="Deck Boxes">Deck Boxes</button>
+              <button type="button" data-type="Dice">Dice</button>
+            </nav>
+          </div>
+        </div>
+
+        <div class="product-grid" id="accessoriesGrid" aria-live="polite"></div>
+        <p class="empty-state" id="accessoriesEmpty" hidden>No accessories match your search.</p>
+      </section>
+
+      <!-- 9. Sell Your Cards / Trade-In View (v1 Preserved & Restyled in v2) -->
+      <section class="page-view" id="sellView" hidden>
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">TRADE IN</p>
+            <h1>Sell Your Cards</h1>
+            <p class="heading-copy">
+              Add your cards and photos to a list. Review it, then email it to our team.
+            </p>
+          </div>
+        </div>
+
+        <div class="figma-frame">
+          <form class="trade-form" id="tradeForm">
+            <label>
+              Card name
+              <input id="tradeName" name="cardName" placeholder="e.g. Charizard ex" required />
+            </label>
+            <label class="trade-select-field">
+              TCG
+              <span class="hm-dropdown trade-dropdown">
+                <select id="tradeGame">
+                  <option>Magic: The Gathering</option>
+                  <option>Pokémon</option>
+                  <option>Lorcana</option>
+                  <option>Riftbound</option>
+                </select>
+              </span>
+            </label>
+            <label class="trade-select-field">
+              Condition
+              <span class="hm-dropdown trade-dropdown">
+                <select id="tradeCondition">
+                  <option>Slightly Used</option>
+                  <option>Used</option>
+                  <option>Damaged</option>
+                </select>
+              </span>
+            </label>
+            <label class="trade-select-field">
+              Finish
+              <span class="hm-dropdown trade-dropdown">
+                <select id="tradeFinish">
+                  <option>Non-foil</option>
+                  <option>Foil</option>
+                </select>
+              </span>
+            </label>
+            <label class="photo-field">
+              Card photos
+              <input id="tradePhotos" type="file" accept="image/*" multiple />
+            </label>
+            <button class="primary-button" type="submit">Add to list</button>
+          </form>
+        </div>
+
+        <p class="small-note">
+          Photos stay on your device. Attach them to the email when you submit your list.
+        </p>
+
+        <div class="trade-list-heading">
+          <h2>Your trade-in list</h2>
+          <span id="tradeCount">0 cards</span>
+        </div>
+
+        <div class="trade-list" id="tradeList">
+          <p class="list-empty">Your list is empty. Add a card to get started.</p>
+        </div>
+
+        <div class="trade-submit-row">
+          <p id="tradeSubmitNote">Review your cards before submitting.</p>
+          <a id="submitTradeList" class="primary-button disabled" aria-disabled="true">
+            Submit list by email
+          </a>
+        </div>
+      </section>
+
+      <!-- 10. Events View (v1 Preserved & Restyled in v2) -->
+      <section class="page-view" id="eventsView" hidden>
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">PLAY TOGETHER</p>
+            <h1>Events</h1>
+          </div>
+        </div>
+
+        <div class="events-layout">
+          <div class="events-main">
+            <nav class="mini-nav mini-nav--left" id="eventsGameNav" aria-label="Filter events by game">
+              <button type="button" data-game="all">All events</button>
+              <button type="button" data-game="mtg">MTG</button>
+              <button type="button" data-game="pokemon">Pokémon</button>
+              <button type="button" data-game="lorcana">Lorcana</button>
+              <button type="button" data-game="riftbound">Riftbound</button>
+            </nav>
+            <div class="event-list" id="eventList"></div>
+          </div>
+
+          <aside class="calendar-card">
+            <div class="calendar-heading">
+              <button type="button" id="calendarPrev" aria-label="Previous month">‹</button>
+              <strong id="calendarMonth"></strong>
+              <button type="button" id="calendarNext" aria-label="Next month">›</button>
+            </div>
+            <div class="calendar-grid" id="calendarGrid"></div>
+            <p class="calendar-note"><i></i> Scheduled event</p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 11. My Cart View (Compact Viewport-Fit Split Layout + Receipt Summary) -->
+      <section class="page-view" id="cartView" hidden>
+        <button type="button" class="back-link" data-page="products">
+          <img src="assets/figma/arrow-back.svg" alt="" />
+          <span>Back to Products</span>
+        </button>
+
+        <div class="page-heading page-heading--compact">
+          <h1>My Cart</h1>
+        </div>
+
+        <div class="cart-layout" id="cartLayout">
+          <div class="cart-items-panel">
+            <div class="cart-select-bar" id="cartSelectBar" hidden>
+              <label class="cart-select-all">
+                <input type="checkbox" id="cartSelectAll" />
+                <span id="cartSelectAllLabel">Select All</span>
+              </label>
+              <button type="button" class="cart-clear-selected-btn" id="cartRemoveSelected" hidden>
+                Remove Selected
+              </button>
+            </div>
+            <div class="cart-list-container" id="cartItems" aria-live="polite"></div>
+          </div>
+
+          <aside class="receipt-summary-card cart-summary-card" id="cartFooterBar">
+            <div class="receipt-card-header">
+              <h2>Order Summary</h2>
+              <span class="receipt-count-badge" id="cartSummaryCount">0 items</span>
+            </div>
+
+            <div class="receipt-lines-scroll" id="cartReceiptLines"></div>
+
+            <div class="receipt-divider" aria-hidden="true"></div>
+
+            <div class="receipt-total-row">
+              <span>Total</span>
+              <strong class="cart-grand-total" id="cartTotal">₱0.00</strong>
+            </div>
+
+            <button type="button" class="primary-button receipt-cta-btn" id="checkoutButton">
+              Proceed to Checkout
+            </button>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 12. Checkout View (Compact Viewport-Fit + Receipt Summary Sidebar) -->
+      <section class="page-view" id="checkoutView" hidden>
+        <button type="button" class="back-link" data-page="cart">
+          <img src="assets/figma/arrow-back.svg" alt="" />
+          <span>Back to My Cart</span>
+        </button>
+
+        <div class="page-heading page-heading--compact">
+          <h1>Checkout</h1>
+        </div>
+
+        <div class="checkout-layout">
+          <div class="checkout-main">
+            <div class="fulfillment-toggle" id="fulfillmentToggle" role="radiogroup" aria-label="Fulfillment method">
+              <button
+                type="button"
+                class="fulfillment-option is-active"
+                data-fulfillment="delivery"
+                role="radio"
+                aria-checked="true"
+              >
+                <span class="fulfillment-option-copy">
+                  <strong>Delivery</strong>
+                  <span>Ship to saved address</span>
+                </span>
+              </button>
+
+              <button
+                type="button"
+                class="fulfillment-option"
+                data-fulfillment="pickup"
+                role="radio"
+                aria-checked="false"
+              >
+                <span class="fulfillment-option-copy">
+                  <strong>Pick Up in Store</strong>
+                  <span>High Market Cubao · Ticket</span>
+                </span>
+                <span class="default-pill-badge">FREE</span>
+              </button>
+            </div>
+
+            <div class="shipping-summary-row" id="checkoutDeliveryCard">
+              <div id="checkoutAddress" class="address-summary"></div>
+              <div class="checkout-address-actions">
+                <button
+                  type="button"
+                  class="checkout-edit-btn"
+                  id="checkoutAddAddressBtn"
+                >
+                  + Add Address
+                </button>
+                <button
+                  type="button"
+                  class="checkout-edit-btn"
+                  id="checkoutEditAddressBtn"
+                  data-page="shipping"
+                  data-return-page="checkout"
+                >
+                  Edit
+                </button>
+              </div>
+            </div>
+
+            <div class="checkout-address-switcher" id="checkoutAddressSwitcher" hidden></div>
+
+            <div class="store-pickup-card" id="storePickupCard" hidden>
+              <div class="saved-address-card-top">
+                <span class="address-label-badge">IN-STORE PICKUP</span>
+                <span class="default-pill-badge">FREE · TICKET ISSUED</span>
+              </div>
+              <strong class="saved-address-recipient">High Market — Cubao</strong>
+              <p class="saved-address-line">2/F Gateway Mall 2, Araneta City, Cubao, Quezon City, Metro Manila</p>
+              <span class="saved-address-phone">Open Daily · 10:00 AM – 9:00 PM · Present your digital Pickup Ticket &amp; a valid ID.</span>
+            </div>
+
+            <div class="payment-section">
+              <h2>Payment Method</h2>
+
+              <div class="payment-box">
+                <label class="payment-option">
+                  <span class="payment-option-left">
+                    <span class="payment-option-label" id="checkoutCashLabel">Cash on Delivery</span>
+                    <span class="default-pill-badge" data-default-payment-badge="Cash on Delivery" hidden>Default</span>
+                  </span>
+                  <input type="radio" name="payment" value="Cash on Delivery" checked />
+                </label>
+
+                <label class="payment-option">
+                  <span class="payment-option-left">
+                    <span class="payment-option-label">E-Wallet</span>
+                    <span class="payment-logos">
+                      <img src="assets/figma/gcash.png" alt="GCash" />
+                      <img src="assets/figma/shopeepay.png" alt="ShopeePay" />
+                    </span>
+                    <span class="default-pill-badge" data-default-payment-badge="E-Wallet (GCash / ShopeePay)" hidden>Default</span>
+                  </span>
+                  <input type="radio" name="payment" value="E-Wallet (GCash / ShopeePay)" />
+                </label>
+
+                <label class="payment-option">
+                  <span class="payment-option-left">
+                    <span class="payment-option-copy">
+                      <span class="payment-option-label">Credit Card or Debit Card</span>
+                      <span class="payment-option-sub" id="checkoutCardHint"></span>
+                    </span>
+                    <span class="payment-logos">
+                      <img src="assets/figma/mastercard.svg" alt="MasterCard" />
+                      <img src="assets/figma/visa.svg" alt="Visa" />
+                    </span>
+                    <span class="default-pill-badge" data-default-payment-badge="Credit Card or Debit Card" hidden>Default</span>
+                  </span>
+                  <input type="radio" name="payment" value="Credit Card or Debit Card" />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <aside class="receipt-summary-card checkout-receipt-card">
+            <div class="receipt-card-header">
+              <h2>Order Receipt</h2>
+              <span class="receipt-count-badge" id="checkoutItemCount">0 items</span>
+            </div>
+
+            <div class="checkout-items-list receipt-items-scroll" id="checkoutItems"></div>
+
+            <div class="receipt-divider" aria-hidden="true"></div>
+
+            <div class="receipt-meta-rows">
+              <div class="receipt-meta-row">
+                <span>Subtotal</span>
+                <strong id="checkoutSubtotal">₱0.00</strong>
+              </div>
+              <div class="receipt-meta-row">
+                <span>Fulfillment</span>
+                <strong id="checkoutFulfillmentSummary">Standard Delivery</strong>
+              </div>
+              <div class="receipt-meta-row">
+                <span>Payment</span>
+                <strong id="checkoutPaymentSummary">Cash on Delivery</strong>
+              </div>
+            </div>
+
+            <div class="receipt-divider" aria-hidden="true"></div>
+
+            <div class="receipt-total-row">
+              <span>Total</span>
+              <strong class="cart-grand-total" id="checkoutTotal">₱0.00</strong>
+            </div>
+
+            <button type="button" class="primary-button receipt-cta-btn" id="confirmOrder">
+              Confirm Order
+            </button>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 12b. Reserve Pre-Order View (Simulated Pre-Order Allocation & Deposit/Full Pay Flow) -->
+      <section class="page-view" id="preorderReserveView" hidden>
+        <button type="button" class="back-link" data-page="preorders">
+          <img src="assets/figma/arrow-back.svg" alt="" />
+          <span>Back to Pre-Orders</span>
+        </button>
+
+        <div class="page-heading page-heading--compact">
+          <h1>Reserve Pre-Order</h1>
+        </div>
+
+        <div class="checkout-layout">
+          <div class="checkout-main">
+            <div class="fulfillment-toggle" id="preorderFulfillmentToggle" role="radiogroup" aria-label="Pre-order fulfillment">
+              <button
+                type="button"
+                class="fulfillment-option is-active"
+                data-pre-fulfillment="delivery"
+                role="radio"
+                aria-checked="true"
+              >
+                <span class="fulfillment-option-copy">
+                  <strong>Delivery on Release</strong>
+                  <span>Ships when stock arrives</span>
+                </span>
+              </button>
+
+              <button
+                type="button"
+                class="fulfillment-option"
+                data-pre-fulfillment="pickup"
+                role="radio"
+                aria-checked="false"
+              >
+                <span class="fulfillment-option-copy">
+                  <strong>Cubao Store Pickup</strong>
+                  <span>Free · Release-day Ticket</span>
+                </span>
+                <span class="default-pill-badge">FREE</span>
+              </button>
+            </div>
+
+            <div class="fulfillment-toggle" id="preorderPlanToggle" role="radiogroup" aria-label="Pre-order payment plan">
+              <button
+                type="button"
+                class="fulfillment-option is-active"
+                data-pre-plan="deposit"
+                role="radio"
+                aria-checked="true"
+              >
+                <span class="fulfillment-option-copy">
+                  <strong>20% Reservation Deposit</strong>
+                  <span>Lock allocation now · 80% on release</span>
+                </span>
+                <span class="default-pill-badge">POPULAR</span>
+              </button>
+
+              <button
+                type="button"
+                class="fulfillment-option"
+                data-pre-plan="full"
+                role="radio"
+                aria-checked="false"
+              >
+                <span class="fulfillment-option-copy">
+                  <strong>Pay Full Amount</strong>
+                  <span>Priority release-day fulfillment</span>
+                </span>
+              </button>
+            </div>
+
+            <div class="shipping-summary-row is-default" id="preorderContactCard"></div>
+
+            <div class="payment-section">
+              <h2>Payment Method</h2>
+              <div class="payment-box">
+                <label class="payment-option">
+                  <span class="payment-option-left">
+                    <span class="payment-option-label">E-Wallet</span>
+                    <span class="payment-logos">
+                      <img src="assets/figma/gcash.png" alt="GCash" />
+                      <img src="assets/figma/shopeepay.png" alt="ShopeePay" />
+                    </span>
+                  </span>
+                  <input type="radio" name="preorderPayment" value="E-Wallet (GCash / ShopeePay)" checked />
+                </label>
+
+                <label class="payment-option">
+                  <span class="payment-option-left">
+                    <span class="payment-option-copy">
+                      <span class="payment-option-label">Credit Card or Debit Card</span>
+                      <span class="payment-option-sub" id="preorderCardHint"></span>
+                    </span>
+                    <span class="payment-logos">
+                      <img src="assets/figma/mastercard.svg" alt="MasterCard" />
+                      <img src="assets/figma/visa.svg" alt="Visa" />
+                    </span>
+                  </span>
+                  <input type="radio" name="preorderPayment" value="Credit Card or Debit Card" />
+                </label>
+
+                <label class="payment-option">
+                  <span class="payment-option-left">
+                    <span class="payment-option-copy">
+                      <span class="payment-option-label">Pay at High Market Cubao Counter</span>
+                      <span class="payment-option-sub">Settle reservation within 48 hours at Araneta City, Cubao</span>
+                    </span>
+                  </span>
+                  <input type="radio" name="preorderPayment" value="Pay at Store Counter (Cubao)" />
+                </label>
+              </div>
+            </div>
+            <div class="preorder-quick-add" id="preorderQuickAddSection">
+              <div class="preorder-quick-add-header">
+                <h2>Add More Pre-Order Items</h2>
+                <button type="button" class="checkout-edit-btn" data-page="preorders">
+                  Browse All Pre-Orders
+                </button>
+              </div>
+              <div class="preorder-quick-add-list" id="preorderQuickAddList"></div>
+            </div>
+          </div>
+
+          <aside class="receipt-summary-card checkout-receipt-card">
+            <div class="receipt-card-header">
+              <h2>Pre-Order Slip</h2>
+              <span class="receipt-count-badge" id="preorderSlipCount">0 items</span>
+            </div>
+
+            <div class="checkout-items-list receipt-items-scroll" id="preorderSlipItems"></div>
+
+            <div class="receipt-divider" aria-hidden="true"></div>
+
+            <div class="receipt-meta-rows">
+              <div class="receipt-meta-row">
+                <span>Est. Release</span>
+                <strong id="preorderSlipRelease">Est. Release</strong>
+              </div>
+              <div class="receipt-meta-row">
+                <span>Item Total</span>
+                <strong id="preorderItemTotal">₱0.00</strong>
+              </div>
+              <div class="receipt-meta-row">
+                <span>Fulfillment</span>
+                <strong id="preorderSlipFulfillment">Delivery on Release</strong>
+              </div>
+              <div class="receipt-meta-row">
+                <span>Payment Plan</span>
+                <strong id="preorderSlipPlan">20% Deposit</strong>
+              </div>
+              <div class="receipt-meta-row">
+                <span>Balance on Release</span>
+                <strong id="preorderBalanceDue">₱0.00</strong>
+              </div>
+            </div>
+
+            <div class="receipt-divider" aria-hidden="true"></div>
+
+            <div class="receipt-total-row">
+              <span>Due Today</span>
+              <strong class="cart-grand-total" id="preorderDueToday">₱0.00</strong>
+            </div>
+
+            <button type="button" class="primary-button receipt-cta-btn" id="confirmPreorderBtn">
+              Confirm Pre-Order
+            </button>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 13. Edit Shipping Details View (Figma 64:426) -->
+      <section class="page-view" id="shippingView" hidden>
+        <button type="button" class="back-link" id="shippingBackLink">
+          <img src="assets/figma/arrow-back.svg" alt="" />
+          <span id="shippingBackLabel">Back to Checkout</span>
+        </button>
+
+        <div class="page-heading">
+          <h1 id="shippingHeading">Edit Shipping Details</h1>
+        </div>
+
+        <p class="shipping-onboarding-banner" id="shippingOnboardingNote" hidden>
+          Welcome! Please add your phone number and delivery address to finish setting up your High Market account.
+        </p>
+
+        <div class="figma-frame">
+          <form class="figma-inner-card" id="shippingForm">
+            <div class="profile-card-grid">
+              <div class="profile-fields">
+                <div class="profile-field-row">
+                  <label for="shippingLabel">Label</label>
+                  <span class="profile-input-wrap">
+                    <input
+                      id="shippingLabel"
+                      name="label"
+                      placeholder="e.g. Home, Office, Condo"
+                    />
+                    <button
+                      class="field-edit-btn"
+                      type="button"
+                      data-focus="shippingLabel"
+                      aria-label="Edit address label"
+                    >
+                      <img src="assets/figma/edit-pencil.svg" alt="" />
+                    </button>
+                  </span>
+                </div>
+
+                <div class="profile-field-row">
+                  <label for="shippingName">Name</label>
+                  <span class="profile-input-wrap">
+                    <input
+                      id="shippingName"
+                      name="name"
+                      autocomplete="name"
+                      placeholder="Enter your full name"
+                      required
+                    />
+                    <button
+                      class="field-edit-btn"
+                      type="button"
+                      data-focus="shippingName"
+                      aria-label="Edit name"
+                    >
+                      <img src="assets/figma/edit-pencil.svg" alt="" />
+                    </button>
+                  </span>
+                </div>
+
+                <div class="profile-field-row">
+                  <label for="shippingEmail">Email</label>
+                  <span class="profile-input-wrap">
+                    <input
+                      id="shippingEmail"
+                      name="email"
+                      type="email"
+                      autocomplete="email"
+                      placeholder="you@example.com"
+                      required
+                    />
+                    <button
+                      class="field-edit-btn"
+                      type="button"
+                      data-focus="shippingEmail"
+                      aria-label="Edit email"
+                    >
+                      <img src="assets/figma/edit-pencil.svg" alt="" />
+                    </button>
+                  </span>
+                </div>
+
+                <div class="profile-field-row">
+                  <label for="shippingPhone">Phone</label>
+                  <span class="profile-input-wrap">
+                    <input
+                      id="shippingPhone"
+                      name="phone"
+                      type="tel"
+                      autocomplete="tel"
+                      placeholder="09XX XXX XXXX"
+                      required
+                    />
+                    <button
+                      class="field-edit-btn"
+                      type="button"
+                      data-focus="shippingPhone"
+                      aria-label="Edit phone"
+                    >
+                      <img src="assets/figma/edit-pencil.svg" alt="" />
+                    </button>
+                  </span>
+                </div>
+
+                <fieldset class="saved-addresses-block">
+                  <legend>Delivery Address</legend>
+                  <span class="profile-input-wrap">
+                    <input
+                      id="shippingAddress"
+                      name="address"
+                      autocomplete="street-address"
+                      placeholder="House/Unit No., Street, Barangay, City, Province"
+                      required
+                    />
+                    <button
+                      class="field-edit-btn"
+                      type="button"
+                      data-focus="shippingAddress"
+                      aria-label="Edit address"
+                    >
+                      <img src="assets/figma/edit-pencil.svg" alt="" />
+                    </button>
+                  </span>
+                  <label class="address-default-checkbox">
+                    <input type="checkbox" id="shippingSetDefault" checked />
+                    <span>Set as my default shipping address</span>
+                  </label>
+                  <p class="saved-address-hint" id="savedAddressNote">
+                    Enter your delivery address to save it for checkout.
+                  </p>
+                </fieldset>
+              </div>
+
+              <div class="profile-illustration" aria-hidden="true">
+                <img src="assets/figma/shipping-truck.svg" alt="" />
+              </div>
+            </div>
+
+            <div class="profile-actions">
+              <button class="primary-button" type="submit">Save Details</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- 13b. Add Credit / Debit Card View (shown when paying by card with no banking details yet) -->
+      <section class="page-view" id="cardSetupView" hidden>
+        <button type="button" class="back-link" id="cardSetupBackLink">
+          <img src="assets/figma/arrow-back.svg" alt="" />
+          <span>Back to Checkout</span>
+        </button>
+
+        <div class="page-heading">
+          <h1>Add Credit or Debit Card</h1>
+        </div>
+
+        <p class="shipping-onboarding-banner">
+          No card or banking details are saved on your account yet. Add your card details below to pay with Credit Card or Debit Card.
+        </p>
+
+        <div class="figma-frame">
+          <form class="figma-inner-card" id="cardSetupForm">
+            <div class="profile-card-grid card-setup-grid">
+              <div class="profile-fields">
+                <div class="profile-field-row profile-field-row--wide">
+                  <label for="setupCardName">Cardholder</label>
+                  <span class="profile-input-wrap">
+                    <input
+                      id="setupCardName"
+                      name="cardName"
+                      autocomplete="cc-name"
+                      placeholder="Name on card"
+                      required
+                    />
+                  </span>
+                </div>
+
+                <div class="profile-field-row profile-field-row--wide">
+                  <label for="setupCardNumber">Card Number</label>
+                  <span class="profile-input-wrap">
+                    <input
+                      id="setupCardNumber"
+                      name="cardNumber"
+                      inputmode="numeric"
+                      autocomplete="cc-number"
+                      maxlength="19"
+                      placeholder="4532 1234 5678 9010"
+                      required
+                    />
+                  </span>
+                </div>
+
+                <div class="card-setup-inline-pair">
+                  <div class="linked-payment-field">
+                    <label for="setupCardExpiry">Expiry Date</label>
+                    <span class="profile-input-wrap">
+                      <input
+                        id="setupCardExpiry"
+                        name="cardExpiry"
+                        inputmode="numeric"
+                        autocomplete="cc-exp"
+                        maxlength="5"
+                        placeholder="MM/YY"
+                        required
+                      />
+                    </span>
+                  </div>
+
+                  <div class="linked-payment-field">
+                    <label for="setupCardCvv">CVV / CVC</label>
+                    <span class="profile-input-wrap">
+                      <input
+                        id="setupCardCvv"
+                        name="cardCvv"
+                        type="password"
+                        inputmode="numeric"
+                        autocomplete="cc-csc"
+                        maxlength="4"
+                        placeholder="123"
+                        required
+                      />
+                    </span>
+                  </div>
+                </div>
+
+                <div class="profile-field-row profile-field-row--wide">
+                  <label for="setupBankName">Issuing Bank</label>
+                  <span class="profile-input-wrap">
+                    <input
+                      id="setupBankName"
+                      name="bankName"
+                      placeholder="Optional · e.g. BDO, BPI, UnionBank"
+                    />
+                  </span>
+                </div>
+
+                <label class="address-default-checkbox">
+                  <input type="checkbox" id="setupCardSetDefault" checked />
+                  <span>Set Credit Card or Debit Card as my default payment method</span>
+                </label>
+              </div>
+
+              <div class="card-preview-panel" aria-hidden="true">
+                <div class="virtual-card">
+                  <div class="virtual-card-top">
+                    <span class="virtual-card-chip"></span>
+                    <span class="virtual-card-brand">
+                      <img src="assets/figma/mastercard.svg" alt="" />
+                      <img src="assets/figma/visa.svg" alt="" />
+                    </span>
+                  </div>
+                  <div class="virtual-card-number" id="previewCardNumber">•••• •••• •••• ••••</div>
+                  <div class="virtual-card-bottom">
+                    <div>
+                      <span class="virtual-card-caption">Cardholder</span>
+                      <strong id="previewCardName">YOUR NAME</strong>
+                    </div>
+                    <div>
+                      <span class="virtual-card-caption">Expires</span>
+                      <strong id="previewCardExpiry">MM/YY</strong>
+                    </div>
+                  </div>
+                </div>
+                <p class="card-security-note">
+                  Your card details are saved to Account Details for faster checkout. CVV is never stored.
+                </p>
+              </div>
+            </div>
+
+            <div class="profile-actions">
+              <button type="button" class="secondary-button" id="cardSetupCancelBtn">
+                Cancel
+              </button>
+              <button class="primary-button" type="submit">Save Card &amp; Continue</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- 14. Account Details View (Figma 64:105 + Bank Details + Purchase History) -->
+      <section class="page-view" id="accountView" hidden>
+        <button type="button" class="back-link" data-page="products">
+          <img src="assets/figma/arrow-back.svg" alt="" />
+          <span>Back to Products</span>
+        </button>
+
+        <div class="page-heading account-page-heading">
+          <h1>Account Details</h1>
+          <nav class="mini-nav account-section-nav" aria-label="Account sections">
+            <a href="#accountProfileSection">Profile</a>
+            <a href="#bankDetailsSection">Bank &amp; Payment</a>
+            <a href="#purchaseHistorySection">Purchase History</a>
+          </nav>
+        </div>
+
+        <div class="account-sections">
+          <!-- Profile & Saved Addresses (Figma 64:105) -->
+          <div class="figma-frame" id="accountProfileSection">
+            <form class="figma-inner-card" id="accountForm">
+              <div class="profile-card-grid">
+                <div class="profile-fields">
+                  <div class="profile-field-row">
+                    <label for="accountName">Name</label>
+                    <span class="profile-input-wrap">
+                      <input id="accountName" name="name" placeholder="Enter your full name" required />
+                      <button
+                        class="field-edit-btn"
+                        type="button"
+                        data-focus="accountName"
+                        aria-label="Edit name"
+                      >
+                        <img src="assets/figma/edit-pencil.svg" alt="" />
+                      </button>
+                    </span>
+                  </div>
+
+                  <div class="profile-field-row">
+                    <label for="accountEmail">Email</label>
+                    <span class="profile-input-wrap">
+                      <input
+                        id="accountEmail"
+                        name="email"
+                        type="email"
+                        placeholder="you@example.com"
+                        required
+                      />
+                      <button
+                        class="field-edit-btn"
+                        type="button"
+                        data-focus="accountEmail"
+                        aria-label="Edit email"
+                      >
+                        <img src="assets/figma/edit-pencil.svg" alt="" />
+                      </button>
+                    </span>
+                  </div>
+
+                  <div class="profile-field-row">
+                    <label for="accountPhone">Phone</label>
+                    <span class="profile-input-wrap">
+                      <input id="accountPhone" name="phone" type="tel" placeholder="09XX XXX XXXX" />
+                      <button
+                        class="field-edit-btn"
+                        type="button"
+                        data-focus="accountPhone"
+                        aria-label="Edit phone"
+                      >
+                        <img src="assets/figma/edit-pencil.svg" alt="" />
+                      </button>
+                    </span>
+                  </div>
+
+                  <fieldset class="saved-addresses-block">
+                    <div class="saved-addresses-header">
+                      <legend>Saved Addresses</legend>
+                      <button type="button" class="secondary-button small-pill-btn" id="openAddAddressBtn">
+                        + Add Address
+                      </button>
+                    </div>
+
+                    <div class="saved-address-list" id="accountSavedAddressesList" aria-live="polite"></div>
+
+                    <div class="inline-address-editor" id="accountAddressEditor" hidden>
+                      <h3 id="inlineAddressEditorTitle">Add New Address</h3>
+                      <div class="inline-address-grid">
+                        <label>
+                          <span>Label</span>
+                          <input id="newAddrLabel" type="text" placeholder="e.g. Home, Office" />
+                        </label>
+                        <label>
+                          <span>Recipient Name</span>
+                          <input id="newAddrName" type="text" placeholder="Full name" />
+                        </label>
+                        <label>
+                          <span>Phone Number</span>
+                          <input id="newAddrPhone" type="tel" placeholder="09XX XXX XXXX" />
+                        </label>
+                        <label class="inline-address-full">
+                          <span>Delivery Address</span>
+                          <input
+                            id="newAddrAddress"
+                            type="text"
+                            placeholder="House/Unit No., Street, Barangay, City, Province"
+                          />
+                        </label>
+                      </div>
+                      <label class="address-default-checkbox">
+                        <input type="checkbox" id="newAddrDefault" />
+                        <span>Set as default shipping address</span>
+                      </label>
+                      <div class="inline-address-actions">
+                        <button type="button" class="secondary-button small-pill-btn" id="cancelInlineAddressBtn">
+                          Cancel
+                        </button>
+                        <button type="button" class="primary-button small-pill-btn" id="saveInlineAddressBtn">
+                          Save Address
+                        </button>
+                      </div>
+                    </div>
+                  </fieldset>
+                </div>
+
+                <div class="profile-illustration profile-illustration--face" aria-hidden="true">
+                  <img src="assets/figma/account-face.svg" alt="" />
+                </div>
+              </div>
+
+              <div class="profile-actions">
+                <button type="button" class="secondary-button" data-page="forgotPassword">
+                  Change Password
+                </button>
+                <button type="button" class="secondary-button" id="accountSignOutBtn">
+                  Sign Out
+                </button>
+                <button class="primary-button" type="submit">Save Changes</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Bank & Payment Details Edit Section -->
+          <div class="figma-frame" id="bankDetailsSection">
+            <form class="figma-inner-card" id="bankForm">
+              <div class="account-card-header">
+                <div>
+                  <h2>Bank &amp; Payment Details</h2>
+                  <p>Manage your bank account, e-wallets, and saved card for faster checkout and trade-in payouts.</p>
+                </div>
+              </div>
+
+              <div class="profile-card-grid">
+                <div class="profile-fields">
+                  <fieldset class="saved-addresses-block default-payment-block">
+                    <legend>Default Payment Method</legend>
+                    <div class="default-payment-grid" id="defaultPaymentOptions">
+                      <label class="default-payment-card">
+                        <input type="radio" name="defaultPaymentMethod" value="Cash on Delivery" />
+                        <span class="default-payment-card-body">
+                          <strong>Cash on Delivery</strong>
+                          <small>Pay when your order arrives</small>
+                        </span>
+                      </label>
+
+                      <label class="default-payment-card">
+                        <input type="radio" name="defaultPaymentMethod" value="E-Wallet (GCash / ShopeePay)" />
+                        <span class="default-payment-card-body">
+                          <strong>E-Wallet</strong>
+                          <span class="payment-logos">
+                            <img src="assets/figma/gcash.png" alt="GCash" />
+                            <img src="assets/figma/shopeepay.png" alt="ShopeePay" />
+                          </span>
+                        </span>
+                      </label>
+
+                      <label class="default-payment-card">
+                        <input type="radio" name="defaultPaymentMethod" value="Credit Card or Debit Card" />
+                        <span class="default-payment-card-body">
+                          <strong>Credit / Debit Card</strong>
+                          <span class="payment-logos">
+                            <img src="assets/figma/mastercard.svg" alt="MasterCard" />
+                            <img src="assets/figma/visa.svg" alt="Visa" />
+                          </span>
+                        </span>
+                      </label>
+                    </div>
+                  </fieldset>
+
+                  <div class="profile-field-row profile-field-row--wide">
+                    <label for="bankName">Bank</label>
+                    <span class="profile-input-wrap">
+                      <input
+                        id="bankName"
+                        name="bankName"
+                        placeholder="e.g. BDO Unibank, BPI, Metrobank"
+                      />
+                      <button
+                        class="field-edit-btn"
+                        type="button"
+                        data-focus="bankName"
+                        aria-label="Edit bank name"
+                      >
+                        <img src="assets/figma/edit-pencil.svg" alt="" />
+                      </button>
+                    </span>
+                  </div>
+
+                  <div class="profile-field-row profile-field-row--wide">
+                    <label for="bankAccountName">Account Name</label>
+                    <span class="profile-input-wrap">
+                      <input
+                        id="bankAccountName"
+                        name="accountName"
+                        placeholder="Enter account holder name"
+                      />
+                      <button
+                        class="field-edit-btn"
+                        type="button"
+                        data-focus="bankAccountName"
+                        aria-label="Edit bank account name"
+                      >
+                        <img src="assets/figma/edit-pencil.svg" alt="" />
+                      </button>
+                    </span>
+                  </div>
+
+                  <div class="profile-field-row profile-field-row--wide">
+                    <label for="bankAccountNumber">Account No.</label>
+                    <span class="profile-input-wrap">
+                      <input
+                        id="bankAccountNumber"
+                        name="accountNumber"
+                        placeholder="Enter bank account number"
+                      />
+                      <button
+                        class="field-edit-btn"
+                        type="button"
+                        data-focus="bankAccountNumber"
+                        aria-label="Edit bank account number"
+                      >
+                        <img src="assets/figma/edit-pencil.svg" alt="" />
+                      </button>
+                    </span>
+                  </div>
+
+                  <fieldset class="saved-addresses-block bank-linked-block">
+                    <legend>Linked E-Wallets &amp; Card</legend>
+
+                    <div class="bank-subgrid">
+                      <div class="linked-payment-field">
+                        <label for="bankGcash">
+                          <img src="assets/figma/gcash.png" alt="GCash" />
+                          <span>GCash</span>
+                        </label>
+                        <span class="profile-input-wrap">
+                          <input id="bankGcash" name="gcashNumber" type="tel" placeholder="09XX XXX XXXX" />
+                          <button
+                            class="field-edit-btn"
+                            type="button"
+                            data-focus="bankGcash"
+                            aria-label="Edit GCash number"
+                          >
+                            <img src="assets/figma/edit-pencil.svg" alt="" />
+                          </button>
+                        </span>
+                      </div>
+
+                      <div class="linked-payment-field">
+                        <label for="bankShopeePay">
+                          <img src="assets/figma/shopeepay.png" alt="ShopeePay" />
+                          <span>ShopeePay</span>
+                        </label>
+                        <span class="profile-input-wrap">
+                          <input id="bankShopeePay" name="shopeePayNumber" type="tel" placeholder="09XX XXX XXXX" />
+                          <button
+                            class="field-edit-btn"
+                            type="button"
+                            data-focus="bankShopeePay"
+                            aria-label="Edit ShopeePay number"
+                          >
+                            <img src="assets/figma/edit-pencil.svg" alt="" />
+                          </button>
+                        </span>
+                      </div>
+
+                      <div class="linked-payment-field">
+                        <label for="bankCardNumber">
+                          <span class="linked-card-logos">
+                            <img src="assets/figma/mastercard.svg" alt="MasterCard" />
+                            <img src="assets/figma/visa.svg" alt="Visa" />
+                          </span>
+                          <span>Card Number</span>
+                        </label>
+                        <span class="profile-input-wrap">
+                          <input id="bankCardNumber" name="cardNumber" placeholder="XXXX •••• •••• XXXX" />
+                          <button
+                            class="field-edit-btn"
+                            type="button"
+                            data-focus="bankCardNumber"
+                            aria-label="Edit saved card number"
+                          >
+                            <img src="assets/figma/edit-pencil.svg" alt="" />
+                          </button>
+                        </span>
+                      </div>
+
+                      <div class="linked-payment-field">
+                        <label for="bankCardExpiry">
+                          <span>Card Expiry</span>
+                        </label>
+                        <span class="profile-input-wrap">
+                          <input id="bankCardExpiry" name="cardExpiry" placeholder="MM/YY" maxlength="7" />
+                          <button
+                            class="field-edit-btn"
+                            type="button"
+                            data-focus="bankCardExpiry"
+                            aria-label="Edit card expiry"
+                          >
+                            <img src="assets/figma/edit-pencil.svg" alt="" />
+                          </button>
+                        </span>
+                      </div>
+                    </div>
+                  </fieldset>
+                </div>
+
+                <div class="profile-illustration profile-illustration--bank" aria-hidden="true">
+                  <svg viewBox="0 0 220 220" fill="none">
+                    <path
+                      d="M110 24L26 68V84H194V68L110 24Z"
+                      fill="#15803d"
+                    />
+                    <rect x="44" y="96" width="22" height="68" rx="6" fill="#15803d" />
+                    <rect x="99" y="96" width="22" height="68" rx="6" fill="#15803d" />
+                    <rect x="154" y="96" width="22" height="68" rx="6" fill="#15803d" />
+                    <rect x="24" y="174" width="172" height="22" rx="8" fill="#15803d" />
+                    <circle cx="110" cy="60" r="10" fill="#ffffff" />
+                  </svg>
+                </div>
+              </div>
+
+              <div class="profile-actions">
+                <button type="button" class="secondary-button" id="clearBankDetailsBtn">
+                  Clear Banking Info
+                </button>
+                <button class="primary-button" type="submit">Save Payment Details</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Purchase History Section -->
+          <div class="figma-frame" id="purchaseHistorySection">
+            <div class="figma-inner-card">
+              <div class="account-card-header">
+                <div>
+                  <h2>Purchase History</h2>
+                  <p id="purchaseHistoryCount">Showing your recent orders at High Market.</p>
+                </div>
+                <nav class="mini-nav" id="historyFilterNav" aria-label="Filter orders by status">
+                  <button type="button" data-status="all" class="selected">All</button>
+                  <button type="button" data-status="Processing">Processing</button>
+                  <button type="button" data-status="Pre-Order Reserved">Pre-Orders</button>
+                  <button type="button" data-status="Completed">Completed</button>
+                </nav>
+              </div>
+
+              <div class="history-list" id="purchaseHistoryList" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 14b. Processing Order View (Animated transition between Checkout & Order Placed) -->
+      <section class="page-view" id="processingOrderView" hidden>
+        <div class="auth-shell processing-shell" id="processingShell" aria-live="polite">
+          <div class="processing-logo-stage" aria-hidden="true">
+            <span class="processing-logo-glow"></span>
+            <svg class="processing-swirl-svg" viewBox="0 0 240 240" fill="none">
+              <defs>
+                <linearGradient id="hmProcDeep" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#15803d" stop-opacity="0.08" />
+                  <stop offset="45%" stop-color="#15803d" stop-opacity="0.96" />
+                  <stop offset="85%" stop-color="#22c55e" stop-opacity="0.92" />
+                  <stop offset="100%" stop-color="#9fed72" stop-opacity="0" />
+                </linearGradient>
+                <linearGradient id="hmProcBright" x1="100%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#22c55e" stop-opacity="0.12" />
+                  <stop offset="50%" stop-color="#4ade80" stop-opacity="0.95" />
+                  <stop offset="86%" stop-color="#9fed72" stop-opacity="0.95" />
+                  <stop offset="100%" stop-color="#e7ea93" stop-opacity="0" />
+                </linearGradient>
+                <linearGradient id="hmProcRing" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#15803d" stop-opacity="0.55" />
+                  <stop offset="50%" stop-color="#9fed72" stop-opacity="0.85" />
+                  <stop offset="100%" stop-color="#e7ea93" stop-opacity="0.2" />
+                </linearGradient>
+              </defs>
+
+              <!-- Counter-rotating subtle energy track -->
+              <g class="processing-orbit-ring">
+                <circle
+                  cx="120"
+                  cy="120"
+                  r="86"
+                  stroke="url(#hmProcRing)"
+                  stroke-width="2"
+                  stroke-dasharray="28 18 10 18"
+                  stroke-linecap="round"
+                />
+              </g>
+
+              <!-- Continuously streaming green swirl ribbons -->
+              <g class="processing-swirl-arms">
+                <path
+                  class="proc-swirl-line proc-swirl-line--1"
+                  pathLength="100"
+                  stroke="url(#hmProcDeep)"
+                  stroke-width="4.5"
+                  stroke-linecap="round"
+                  d="M 120 74 C 156 74, 186 92, 188 122 C 190 162, 162 204, 110 214"
+                />
+                <path
+                  class="proc-swirl-line proc-swirl-line--2"
+                  pathLength="100"
+                  stroke="url(#hmProcBright)"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                  transform="rotate(90 120 120)"
+                  d="M 120 74 C 156 74, 186 92, 188 122 C 190 162, 162 204, 110 214"
+                />
+                <path
+                  class="proc-swirl-line proc-swirl-line--3"
+                  pathLength="100"
+                  stroke="url(#hmProcDeep)"
+                  stroke-width="4.5"
+                  stroke-linecap="round"
+                  transform="rotate(180 120 120)"
+                  d="M 120 74 C 156 74, 186 92, 188 122 C 190 162, 162 204, 110 214"
+                />
+                <path
+                  class="proc-swirl-line proc-swirl-line--4"
+                  pathLength="100"
+                  stroke="url(#hmProcBright)"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                  transform="rotate(270 120 120)"
+                  d="M 120 74 C 156 74, 186 92, 188 122 C 190 162, 162 204, 110 214"
+                />
+
+                <!-- Tight inner accent swirls -->
+                <path
+                  class="proc-swirl-line proc-swirl-line--inner1"
+                  pathLength="100"
+                  stroke="url(#hmProcBright)"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  transform="rotate(45 120 120)"
+                  d="M 120 82 C 152 82, 174 102, 174 130 C 174 158, 150 182, 118 184"
+                />
+                <path
+                  class="proc-swirl-line proc-swirl-line--inner2"
+                  pathLength="100"
+                  stroke="url(#hmProcDeep)"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  transform="rotate(225 120 120)"
+                  d="M 120 82 C 152 82, 174 102, 174 130 C 174 158, 150 182, 118 184"
+                />
+              </g>
+
+              <!-- Orbiting emerald & gold spark dots -->
+              <g class="processing-sparkles">
+                <circle cx="120" cy="30" r="3.6" fill="#22c55e" />
+                <circle cx="206" cy="144" r="2.8" fill="#9fed72" />
+                <circle cx="48" cy="176" r="3.2" fill="#f4be38" />
+                <circle cx="52" cy="70" r="2.4" fill="#15803d" />
+              </g>
+            </svg>
+
+            <div class="processing-logo-mark">
+              <img src="assets/high-market-logo.svg" alt="High Market" />
+            </div>
+          </div>
+
+          <div class="processing-copy">
+            <h1 id="processingTitle">Processing your order...</h1>
+            <p class="processing-meta" id="processingMeta">Preparing your High Market order</p>
+          </div>
+
+          <div class="processing-progress-track" aria-hidden="true">
+            <div class="processing-progress-fill" id="processingProgressFill"></div>
+          </div>
+
+          <ul class="processing-steps" id="processingSteps">
+            <li class="processing-step" data-step="verify">
+              <span class="processing-step-dot" aria-hidden="true"></span>
+              <span>Verifying cart items</span>
+            </li>
+            <li class="processing-step" data-step="payment">
+              <span class="processing-step-dot" aria-hidden="true"></span>
+              <span>Confirming payment method</span>
+            </li>
+            <li class="processing-step" data-step="finalize">
+              <span class="processing-step-dot" aria-hidden="true"></span>
+              <span>Finalizing your High Market order</span>
+            </li>
+          </ul>
+
+          <p class="processing-note" id="processingNote">
+            Please keep this page open while we confirm your order.
+          </p>
+        </div>
+      </section>
+
+      <!-- 15. Order Placed View (Figma 18:77) -->
+      <section class="page-view" id="orderPlacedView" hidden>
+        <div class="order-success-card">
+          <svg
+            class="success-check-icon"
+            viewBox="0 0 120 120"
+            fill="none"
+            aria-hidden="true"
+          >
+            <circle
+              cx="60"
+              cy="60"
+              r="50"
+              stroke="currentColor"
+              stroke-width="8"
+              stroke-linecap="round"
+            />
+            <path
+              d="M38 62L53 77L84 44"
+              stroke="currentColor"
+              stroke-width="8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <h1>Order Placed Successfully!</h1>
+          <p class="order-reference" id="orderPlacedMessage">
+            Thank you for shopping at High Market.
+          </p>
+          <div class="pickup-ticket-wrap" id="pickupTicketContainer" hidden></div>
+          <button type="button" class="primary-button" data-page="products">
+            Continue Shopping
+          </button>
+        </div>
+      </section>
+
+      <!-- 16. Log In View (Figma 18:114) -->
+      <section class="page-view" id="loginView" hidden>
+        <div class="auth-shell">
+          <button
+            type="button"
+            class="auth-logo-btn"
+            data-page="home"
+            aria-label="Return to High Market home"
+          >
+            <img src="assets/high-market-logo.svg" alt="High Market" />
+          </button>
+
+          <h1 class="auth-title">Log In</h1>
+          <p class="auth-subtitle" id="loginPromptNote" hidden>
+            Please log in to continue to Checkout.
+          </p>
+
+          <form class="auth-form" id="loginForm">
+            <div class="auth-field">
+              <label for="loginIdentifier">Email address or mobile number</label>
+              <input
+                id="loginIdentifier"
+                name="identifier"
+                type="text"
+                autocomplete="username"
+                placeholder="you@example.com or 09XX XXX XXXX"
+                required
+              />
+            </div>
+
+            <div class="auth-field">
+              <label for="loginPassword">Enter your password</label>
+              <span class="auth-password-wrap">
+                <input
+                  id="loginPassword"
+                  name="password"
+                  type="password"
+                  autocomplete="current-password"
+                  required
+                />
+                <button
+                  type="button"
+                  class="password-toggle-btn"
+                  data-toggle-password="loginPassword"
+                  aria-label="Show password"
+                >
+                  Show
+                </button>
+              </span>
+            </div>
+
+            <div class="auth-meta-row">
+              <label class="auth-checkbox">
+                <input type="checkbox" id="loginRemember" checked />
+                <span>Remember me</span>
+              </label>
+              <button type="button" class="auth-text-link" id="forgotPasswordBtn">
+                Forgot password
+              </button>
+            </div>
+
+            <p class="auth-error" id="loginError" role="alert" hidden></p>
+
+            <div class="auth-submit-row">
+              <button type="submit" class="primary-button">Log In</button>
+              <p class="auth-switch">
+                New to High Market?
+                <button type="button" data-page="signup">Create an account</button>
+                ·
+                <button type="button" data-page="home">Continue as guest</button>
+              </p>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- 17. Sign Up View (Figma 18:127) -->
+      <section class="page-view" id="signupView" hidden>
+        <div class="auth-shell">
+          <button
+            type="button"
+            class="auth-logo-btn"
+            data-page="home"
+            aria-label="Return to High Market home"
+          >
+            <img src="assets/high-market-logo.svg" alt="High Market" />
+          </button>
+
+          <h1 class="auth-title">
+            Sign in <span class="light">or</span> Create an account
+          </h1>
+
+          <form class="auth-form" id="signupForm">
+            <div class="auth-field">
+              <label for="signupIdentifier">Enter an email or mobile number</label>
+              <input
+                id="signupIdentifier"
+                name="identifier"
+                type="text"
+                autocomplete="email"
+                placeholder="you@example.com or 09XX XXX XXXX"
+                required
+              />
+            </div>
+
+            <div class="auth-submit-row">
+              <button type="submit" class="primary-button">Continue</button>
+              <p class="auth-switch">
+                Already have an account?
+                <button type="button" data-page="login">Log In</button>
+                ·
+                <button type="button" data-page="home">Back to store</button>
+              </p>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- 18. Enter Your Name View (Figma 64:278) -->
+      <section class="page-view" id="enterNameView" hidden>
+        <div class="auth-shell">
+          <button
+            type="button"
+            class="auth-logo-btn"
+            data-page="home"
+            aria-label="Return to High Market home"
+          >
+            <img src="assets/high-market-logo.svg" alt="High Market" />
+          </button>
+
+          <h1 class="auth-title">What should we call you?</h1>
+
+          <form class="auth-form" id="enterNameForm">
+            <div class="auth-field">
+              <label for="onboardingName">Enter your name</label>
+              <input
+                id="onboardingName"
+                name="fullName"
+                type="text"
+                autocomplete="name"
+                placeholder="Juan Dela Cruz"
+                required
+              />
+            </div>
+
+            <div class="auth-submit-row">
+              <button type="submit" class="primary-button">Continue</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- 18b. Create Password View (Sign Up Onboarding) -->
+      <section class="page-view" id="createPasswordView" hidden>
+        <div class="auth-shell">
+          <button
+            type="button"
+            class="auth-logo-btn"
+            data-page="home"
+            aria-label="Return to High Market home"
+          >
+            <img src="assets/high-market-logo.svg" alt="High Market" />
+          </button>
+
+          <h1 class="auth-title">Create a password</h1>
+          <p class="auth-subtitle">Secure your High Market account before shopping.</p>
+
+          <form class="auth-form" id="createPasswordForm">
+            <div class="auth-field">
+              <label for="signupPassword">Enter a password</label>
+              <span class="auth-password-wrap">
+                <input
+                  id="signupPassword"
+                  name="password"
+                  type="password"
+                  autocomplete="new-password"
+                  minlength="8"
+                  required
+                />
+                <button
+                  type="button"
+                  class="password-toggle-btn"
+                  data-toggle-password="signupPassword"
+                  aria-label="Show password"
+                >
+                  Show
+                </button>
+              </span>
+            </div>
+
+            <div class="auth-field">
+              <label for="signupPasswordConfirm">Confirm your password</label>
+              <span class="auth-password-wrap">
+                <input
+                  id="signupPasswordConfirm"
+                  name="confirmPassword"
+                  type="password"
+                  autocomplete="new-password"
+                  minlength="8"
+                  required
+                />
+                <button
+                  type="button"
+                  class="password-toggle-btn"
+                  data-toggle-password="signupPasswordConfirm"
+                  aria-label="Show confirm password"
+                >
+                  Show
+                </button>
+              </span>
+            </div>
+
+            <ul class="password-rules" id="signupPasswordRules" aria-live="polite">
+              <li data-rule="length">At least 8 characters</li>
+              <li data-rule="letter">Includes a letter (A-Z / a-z)</li>
+              <li data-rule="number">Includes a number (0-9)</li>
+            </ul>
+
+            <p class="auth-error" id="signupPasswordError" hidden></p>
+
+            <div class="auth-submit-row">
+              <button type="submit" class="primary-button">Continue</button>
+              <p class="auth-switch">
+                <button type="button" data-page="enterName">← Back</button>
+              </p>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- 18c. Forgot / Reset Password View -->
+      <section class="page-view" id="forgotPasswordView" hidden>
+        <div class="auth-shell">
+          <button
+            type="button"
+            class="auth-logo-btn"
+            data-page="home"
+            aria-label="Return to High Market home"
+          >
+            <img src="assets/high-market-logo.svg" alt="High Market" />
+          </button>
+
+          <h1 class="auth-title" id="resetPasswordTitle">Reset Password</h1>
+          <p class="auth-subtitle" id="resetPasswordSubtitle">
+            Enter your account email or mobile number and choose a new password.
+          </p>
+
+          <form class="auth-form" id="resetPasswordForm">
+            <div class="auth-field">
+              <label for="resetIdentifier">Email address or mobile number</label>
+              <input
+                id="resetIdentifier"
+                name="identifier"
+                type="text"
+                autocomplete="username"
+                placeholder="you@example.com or 09XX XXX XXXX"
+                required
+              />
+            </div>
+
+            <div class="auth-field">
+              <label for="resetNewPassword">New password</label>
+              <span class="auth-password-wrap">
+                <input
+                  id="resetNewPassword"
+                  name="newPassword"
+                  type="password"
+                  autocomplete="new-password"
+                  minlength="8"
+                  required
+                />
+                <button
+                  type="button"
+                  class="password-toggle-btn"
+                  data-toggle-password="resetNewPassword"
+                  aria-label="Show new password"
+                >
+                  Show
+                </button>
+              </span>
+            </div>
+
+            <div class="auth-field">
+              <label for="resetConfirmPassword">Confirm new password</label>
+              <span class="auth-password-wrap">
+                <input
+                  id="resetConfirmPassword"
+                  name="confirmNewPassword"
+                  type="password"
+                  autocomplete="new-password"
+                  minlength="8"
+                  required
+                />
+                <button
+                  type="button"
+                  class="password-toggle-btn"
+                  data-toggle-password="resetConfirmPassword"
+                  aria-label="Show confirm password"
+                >
+                  Show
+                </button>
+              </span>
+            </div>
+
+            <ul class="password-rules" id="resetPasswordRules" aria-live="polite">
+              <li data-rule="length">At least 8 characters</li>
+              <li data-rule="letter">Includes a letter (A-Z / a-z)</li>
+              <li data-rule="number">Includes a number (0-9)</li>
+            </ul>
+
+            <p class="auth-error" id="resetPasswordError" hidden></p>
+
+            <div class="auth-submit-row">
+              <button type="submit" class="primary-button">Update Password</button>
+              <p class="auth-switch">
+                <button type="button" id="resetBackBtn">← Back to Log In</button>
+              </p>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- 19. Welcome Screen View (Figma 64:290) -->
+      <section class="page-view" id="welcomeView" hidden>
+        <div class="auth-shell welcome-shell" id="welcomeShell">
+          <div class="welcome-logo-stage" id="welcomeLogoStage">
+            <span class="welcome-logo-glow" aria-hidden="true"></span>
+            <svg
+              class="welcome-swirl-svg"
+              viewBox="0 0 240 240"
+              fill="none"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id="hmSwirlDeep" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#15803d" stop-opacity="0.1" />
+                  <stop offset="45%" stop-color="#15803d" stop-opacity="0.95" />
+                  <stop offset="85%" stop-color="#22c55e" stop-opacity="0.9" />
+                  <stop offset="100%" stop-color="#9fed72" stop-opacity="0" />
+                </linearGradient>
+                <linearGradient id="hmSwirlBright" x1="100%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#22c55e" stop-opacity="0.15" />
+                  <stop offset="48%" stop-color="#4ade80" stop-opacity="0.95" />
+                  <stop offset="85%" stop-color="#9fed72" stop-opacity="0.95" />
+                  <stop offset="100%" stop-color="#d9f99d" stop-opacity="0" />
+                </linearGradient>
+                <linearGradient id="hmSwirlSoft" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#15803d" stop-opacity="0" />
+                  <stop offset="50%" stop-color="#22c55e" stop-opacity="0.7" />
+                  <stop offset="100%" stop-color="#9fed72" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+
+              <!-- Dynamic swirl lines whipped out during logo spin -->
+              <g class="welcome-swirl-burst">
+                <path
+                  class="swirl-line swirl-line--p1"
+                  pathLength="100"
+                  stroke="url(#hmSwirlDeep)"
+                  stroke-width="4.5"
+                  stroke-linecap="round"
+                  d="M 120 74 C 156 74, 186 92, 188 122 C 190 162, 162 204, 110 214"
+                />
+                <path
+                  class="swirl-line swirl-line--p2"
+                  pathLength="100"
+                  stroke="url(#hmSwirlBright)"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                  transform="rotate(90 120 120)"
+                  d="M 120 74 C 156 74, 186 92, 188 122 C 190 162, 162 204, 110 214"
+                />
+                <path
+                  class="swirl-line swirl-line--p3"
+                  pathLength="100"
+                  stroke="url(#hmSwirlDeep)"
+                  stroke-width="4.5"
+                  stroke-linecap="round"
+                  transform="rotate(180 120 120)"
+                  d="M 120 74 C 156 74, 186 92, 188 122 C 190 162, 162 204, 110 214"
+                />
+                <path
+                  class="swirl-line swirl-line--p4"
+                  pathLength="100"
+                  stroke="url(#hmSwirlBright)"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                  transform="rotate(270 120 120)"
+                  d="M 120 74 C 156 74, 186 92, 188 122 C 190 162, 162 204, 110 214"
+                />
+
+                <!-- Tight inner accent swirls -->
+                <path
+                  class="swirl-line swirl-line--inner1"
+                  pathLength="100"
+                  stroke="url(#hmSwirlBright)"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  transform="rotate(45 120 120)"
+                  d="M 120 82 C 152 82, 174 102, 174 130 C 174 158, 150 182, 118 184"
+                />
+                <path
+                  class="swirl-line swirl-line--inner2"
+                  pathLength="100"
+                  stroke="url(#hmSwirlDeep)"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  transform="rotate(225 120 120)"
+                  d="M 120 82 C 152 82, 174 102, 174 130 C 174 158, 150 182, 118 184"
+                />
+
+                <!-- Outer fine speed-lines -->
+                <path
+                  class="swirl-line swirl-line--outer1"
+                  pathLength="100"
+                  stroke="url(#hmSwirlBright)"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  transform="rotate(30 120 120)"
+                  d="M 120 64 C 168 64, 202 98, 202 142 C 202 178, 174 208, 134 216"
+                />
+                <path
+                  class="swirl-line swirl-line--outer2"
+                  pathLength="100"
+                  stroke="url(#hmSwirlDeep)"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  transform="rotate(150 120 120)"
+                  d="M 120 64 C 168 64, 202 98, 202 142 C 202 178, 174 208, 134 216"
+                />
+                <path
+                  class="swirl-line swirl-line--outer3"
+                  pathLength="100"
+                  stroke="url(#hmSwirlBright)"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  transform="rotate(270 120 120)"
+                  d="M 120 64 C 168 64, 202 98, 202 142 C 202 178, 174 208, 134 216"
+                />
+              </g>
+
+              <!-- Subtle continuous ambient swirl arcs after settling -->
+              <g class="welcome-swirl-ambient">
+                <path
+                  stroke="url(#hmSwirlSoft)"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  d="M 120 50 A 70 70 0 0 1 184 92"
+                />
+                <path
+                  stroke="url(#hmSwirlSoft)"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  transform="rotate(180 120 120)"
+                  d="M 120 50 A 70 70 0 0 1 184 92"
+                />
+              </g>
+            </svg>
+
+            <button
+              type="button"
+              class="auth-logo-btn welcome-logo-btn"
+              id="welcomeLogoBtn"
+              data-page="products"
+              aria-label="Go to High Market products"
+            >
+              <img src="assets/high-market-logo.svg" alt="High Market" />
+            </button>
+          </div>
+
+          <div class="welcome-copy">
+            <p>Welcome to High Market,</p>
+            <h1 id="welcomeUserName">Juan Dela Cruz</h1>
+          </div>
+
+          <button
+            type="button"
+            class="primary-button welcome-cta"
+            id="welcomeCtaBtn"
+            data-page="products"
+          >
+            Go Shopping!
+          </button>
+        </div>
+      </section>
+
+      <!-- 20. Favorites View -->
+      <section class="page-view" id="favoritesView" hidden>
+        <div class="catalog-header">
+          <div class="catalog-header-left">
+            <h1>Favorites</h1>
+            <span class="result-count" id="favoritesPageCount">0 saved items</span>
+          </div>
+          <div class="catalog-header-right">
+            <button type="button" class="secondary-button" data-page="products">
+              Browse Products
+            </button>
+          </div>
+        </div>
+
+        <div class="product-grid" id="favoritesGrid" aria-live="polite"></div>
+
+        <div class="cart-page-empty" id="favoritesEmpty" hidden>
+          <img class="empty-state-icon" src="assets/figma/favorite-green.svg" alt="" />
+          <h2>No favorites yet</h2>
+          <p>Tap the heart icon on any product to save it here for quick access.</p>
+          <button type="button" class="primary-button" data-page="products">Explore Products</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Cart Button with Number Bubble (shown on Product Overview) -->
+    <button
+      type="button"
+      class="floating-cart-btn is-cart-empty"
+      id="floatingCartBtn"
+      data-page="cart"
+      aria-label="Open My Cart"
+      hidden
+    >
+      <svg class="floating-cart-icon-filled" viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2zM7.16 14.26l.03-.12.9-1.64h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0 0 20 3.5H5.21l-.94-2H1v2h2l3.6 7.59-1.35 2.44C4.52 14.37 5.48 16 7 16h12v-2H7.42c-.14 0-.25-.11-.26-.25z"
+        />
+      </svg>
+      <svg class="floating-cart-icon-empty" viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M22.73 22.73L2.77 2.77 2 2l-.73-.73L0 2.54l4.39 4.39 2.21 4.66-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h7.46l1.38 1.38c-.5.36-.83.95-.83 1.62 0 1.1.89 2 1.99 2 .67 0 1.26-.33 1.62-.84L21.46 24l1.27-1.27zM7.42 15c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h2.36l2 2H7.42zm8.13-2c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H6.54l9.01 9zM7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2z"
+        />
+      </svg>
+      <span class="floating-cart-bubble is-empty" id="floatingCartCount">0</span>
+    </button>
+
+    <!-- Floating Back to Top Button (Yellow Circle matching Add to Cart) -->
+    <button
+      type="button"
+      class="back-to-top-btn"
+      id="backToTopBtn"
+      aria-label="Back to top"
+      title="Back to top"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <polyline points="6 15 12 9 18 15" />
+      </svg>
+    </button>
+
+    <!-- =================================================================== -->
+    <!-- Site Footer                                                         -->
+    <!-- =================================================================== -->
+    <footer id="siteFooter">
+      <div class="footer-inner">
+        <strong class="footer-brand">
+          <img class="footer-logo" src="assets/high-market-logo.svg" alt="" />
+          <img class="footer-wordmark" src="assets/high-market-wordmark.svg" alt="High Market" />
+        </strong>
+        <span>For the love of the game.</span>
+        <a href="mailto:ordershighmarketonline@gmail.com">ordershighmarketonline@gmail.com</a>
+        <a class="footer-phone-link" href="tel:+639054416117">
+          <svg
+            class="footer-phone-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="6" y="2" width="12" height="20" rx="2.5" />
+            <line x1="11" y1="18" x2="13" y2="18" />
+          </svg>
+          <span>0905 441 6117</span>
+        </a>
+        <span>Everyday 10am - 9pm</span>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
