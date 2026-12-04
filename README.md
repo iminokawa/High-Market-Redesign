@@ -27,7 +27,7 @@ No installation or build step is needed:
 ## Project Overview
 
 ```text
-High-Market-Redesign-Copy/
+High-Market-Redesign/
 ├── index.html        # App shell and page views
 ├── vercel.json       # SPA routing rewrites for Vercel
 ├── assets/           # Brand logos, UI icons, and product images
